@@ -2,7 +2,7 @@
 ## morning
 * ssh tunneling 
 * indoc for mh
-* portables vs mh
+* tngs vs mh
 * food and drinks in class
 ## afternoon
 ### 
