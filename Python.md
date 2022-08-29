@@ -19,17 +19,21 @@ sudo apt-get update
 * .py and .md for good code reading
 * terminator for better visibility
 * vim, vi or nano
+  * setting up vim  
+    * 
 ```
 vim text.vi
 print ("hello world")
 ```
-> i for insert, escape for command
-> lowercase o = line below, capital O = above
-> :w and :wq, ! neglects
-> ctrl + dd deletes entire line, stays in insert mode
-> y copy, u undo, x cut, p paste
-> :4,8 d in command mode deletes multiple lines
+> i for insert, escape for command  
+> lowercase o = line below, capital O = above  
+> :w and :wq, ! neglects  
+> ctrl + dd deletes entire line, stays in insert mode  
+> y copy, u undo, x cut, p paste  
+> :4,8 d in command mode deletes multiple lines  
 ```
-:set nu
-:set nonu
+:set nu #for line numbers
+:set nonu #for no line numbers
+git clone https://git.cybbh.space/programming/python/public.git git
 ```
+### https://git.cybbh.space/programming/python/public.git 
