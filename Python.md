@@ -8,6 +8,8 @@
 ```
 ssh -X student@10.50.27.45
 ```
+-X and -Y are used for interactive
+-Y for safer mode, -X for anything
 password should be password
 ```
 sudo apt-get update
@@ -15,3 +17,4 @@ sudo apt-get update
 ```
 * code wars
 * .py and .md for good code reading
+* 
