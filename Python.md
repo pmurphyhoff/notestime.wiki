@@ -42,7 +42,8 @@ print ("hello world")
 > :4,8 d in command mode deletes multiple lines  
 ```
 :set nu #for line numbers
-:set nonu #for no line numbers
+:set nonu #for no line numbers\
+### guide website
 git clone https://git.cybbh.space/programming/python/public.git git
 ```
 ### https://git.cybbh.space/programming/python/public.git 
