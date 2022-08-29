@@ -8,7 +8,7 @@
 ```
 ssh -X student@10.50.27.45
 ```
--X and -Y are used for interactive
+-X and -Y are used for interactive  
 -Y for safer mode, -X for anything
 password should be password, root = password
 ```
