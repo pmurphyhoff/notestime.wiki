@@ -99,3 +99,93 @@ SuburbanDads[0] = 'Y'
 ```
 ### exercise  
 > given an email,print a list with only name, domain, "com"
+```
+email = 'chesty@usmc.com'
+email
+'chesty@usmc.com'
+email.split('@')
+'.'.join(email.split('@'))
+'chesty.usmc.com'
+'.'.join(email.split('@')).split('.')
+['chesty', 'usmc', 'com']
+# or
+
+email = 'chesty@usmc.com'
+email = email.split('@')
+email = '.'.join(email)
+email = email.split('.')
+print(email)
+```
+### input from user  
+> input(), creates a string, anything inside is a prompt  
+```
+myInput = input('Number: ')
+Number: 134
+myinput = '134' 
+myInput = int(input('Number: '))
+Number: 134
+myInput = 134
+```
+### branching statements  
+``` 
+if True:
+print ('True')
+elif False:
+print ('False')
+else: 
+print ('Errr')
+```
+> most specific to the top, otherwise it will catch too much  
+```
+user = int(input("put number: "))
+if user == 10:
+print('input is 10')
+elif user < 10 and user > 0:
+print('input is between 0 and 10')
+elif user > 10:
+print('input is greater than 10')
+```
+> : indicates a code block, must be indented  
+### for loops  
+> written for i in iterable:  
+  >  > do code  
+```
+myStr = 'The quick brown fox jumps over the lazy dog'
+for i in myStr:
+print(i)
+
+myList = [10, 20, 30]
+for i in myList;
+print(i + 100)
+```
+###while loops  
+> infinite loop problem
+```
+while x < 11:
+print(x)
+x += 1
+
+while True:
+print('please stop')
+break
+
+```
+### range
+> a function, provides a nonspecific object
+```
+range(0,10,1)
+# counts to 10, not including, by 1 from 0
+list(range(0,10,1))
+for i in range(0,10):
+print(i)
+list(range(10,0,-1))
+```
+###list slicing
+> any iterable object
+```
+myStr = 'the quick brown fox jumps over the lazy dog'
+myStr[2]
+myStr[0:3]
+myStr[0:-1]
+#start, stop, step
+```
