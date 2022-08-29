@@ -1,5 +1,4 @@
-# Class 007 Notes
-## Python  
-## Bash  
-## Powershell  
-## OS  
+# Python  
+# Bash  
+# Powershell  
+# OS  
