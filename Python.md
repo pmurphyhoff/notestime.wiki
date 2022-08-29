@@ -5,4 +5,11 @@
 * tngs vs mh
 * food and drinks in class
 ## afternoon
-### 
+```
+ssh -X student@10.50.27.45
+```
+password should be password
+```
+sudo apt-get update
+
+```
