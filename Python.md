@@ -45,8 +45,8 @@ print ("hello world")
 :set nonu #for no line numbers\
 git clone https://git.cybbh.space/programming/python/public.git git
 ```
-### guide website
-### https://git.cybbh.space/programming/python/public.git 
+### guide website  
+> https://git.cybbh.space/programming/python/public.git 
 > dont access documents
 
 ### repl
