@@ -13,3 +13,5 @@ password should be password
 sudo apt-get update
 
 ```
+* code wars
+* .py and .md for good code reading
