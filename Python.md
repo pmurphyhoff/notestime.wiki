@@ -8,13 +8,28 @@
 ```
 ssh -X student@10.50.27.45
 ```
--X and -Y are used for interactive  
--Y for safer mode, -X for anything
-password should be password, root = password
+> -X and -Y are used for interactive  
+> -Y for safer mode, -X for anything  
+> password should be password, root = password
 ```
 sudo apt-get update
 
 ```
 * code wars
 * .py and .md for good code reading
-* 
+* terminator for better visibility
+* vim, vi or nano
+```
+vim text.vi
+print ("hello world")
+```
+> i for insert, escape for command
+> lowercase o = line below, capital O = above
+> :w and :wq, ! neglects
+> ctrl + dd deletes entire line, stays in insert mode
+> y copy, u undo, x cut, p paste
+> :4,8 d in command mode deletes multiple lines
+```
+:set nu
+:set nonu
+```
