@@ -161,7 +161,7 @@ myList = [10, 20, 30]
 for i in myList;
 print(i + 100)
 ```
-###while loops  
+### while loops  
 > infinite loop problem
 ```
 while x < 11:
