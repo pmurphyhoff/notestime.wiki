@@ -312,5 +312,86 @@ int('binary', 2 (base 2))
 
 ```
 ## afternoon  
-### practical 1-2  
-> 
+### sets  
+> unorganized list, not organized by index value  
+`` mySet = {1,2,3,4}``   
+> no duplicates in a set  
+`` 'number' in mySet``  
+> returns true or false  
+ 
+```
+mySet.add(9)
+mySet.remove(9)
+mySet.union(newSet)
+mySet.difference(newSet)
+mySet.intersection(newSet)
+```
+
+### dictionaries
+> dictionaries are referenced by key value pairs  
+> dictionaries spit out keys
+
+```
+myDict = {'E-1' : 'PVT', 'E-2' : 'PFC', 'E-3' : 'LCPL'}
+myDict['E-3']
+myDict['E-4'] = 'Cpl'
+for i in myDict:
+print(myDict[i])
+
+```
+
+```
+def funTime(*args):
+print(sum(args))
+# args is how to reference a variable length argument
+#**quargs use dictionaries, *args use tuples
+
+funTime(1,2,45,6,4,3,2,3)
+```
+
+### lambda functions  
+> quicker function that doesn't break COSC  
+
+```
+def lamb(x):
+return x + 100
+print(lamb(10))
+
+# vs 
+
+sendHelp = lambda x: x + 100
+print(sendHelp(10))
+
+def incrementor(n):
+return lambda x: x + n
+
+fun = incrementor(42)
+print(fun(10))
+```
+
+### importing modules  
+> probably wrong, don't use
+
+### file io  
+> read vs readlines, write and writelines  
+> read/write =  whole document and saves whole file as a string  
+> readlines/writelines = reads as a list  
+> writing requires newlines
+
+```
+fp = open('myFile.txt')
+fp.close()
+
+# or
+
+with open('myFile.txt', 'r') as fp:
+pass
+print(fp.read())
+
+with open('myFile.txt', 'w') as fp:
+fp.writelines(['yee\n', 't\n', 'haw\n'])
+```
+
+### runestone academy  
+> python  
+> > foundations of python programming  
