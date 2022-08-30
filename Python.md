@@ -1,4 +1,6 @@
-# Day 1 notes
+# https://git.cybbh.space/programming/python/public/-/blob/master/activities/Python_Student_Handbook/PyStuHBK.adoc  
+> Student handbook
+# Day 1  
 ## morning
 * ssh tunneling 
 * indoc for mh
@@ -46,7 +48,7 @@ print ("hello world")
 git clone https://git.cybbh.space/programming/python/public.git git
 ```
 ### guide website  
-> https://git.cybbh.space/programming/python/public.git 
+> https://git.cybbh.space/programming/python/public.git  
 > dont access documents
 
 ### repl
@@ -237,5 +239,76 @@ def guess_number(n):
     pass
 
 guess_number(23)
+n = int(input("guess a number: "))
+if n < 0 and n > 100:
+print('Number must be between 0 and 100')
+while n > 0 and n < 100:
+
+if n > 23:
+print("too high")
+elif n < 23:
+print('too low')
+```
+### correct answer  
+```
+#!/usr/bin/env python3
+
+def guess_number(n):
+while true:
+guess = int(input("Number: "))
+
+if guess == n:
+print('win')
+break
+elif guess < n:
+print('too low')
+else:
+print('too high')
+guess_number(23)
 
 ```
+### for grading the test, vim deliverable.py and run python3 checker.py in the appropriate directory  
+### list exercise part 1   
+
+```
+#!/usr/bin/env python3   
+
+def invert(l):
+c = 0
+for i in l:
+l[c] = str(255 - int(i))
+c += 1
+
+# or
+
+for c,i in enumerate(l):
+l[c] = str(255-int(i))
+```
+
+### list exercise part 2   
+
+```
+def inverted(l):
+newList = []
+for i in l:
+newList.append(str(255-int(i)))
+return newList
+
+# or
+
+return [str(255-int(i)) for i in l]
+# list comprehension
+```
+
+### list exercise part 3
+> use function format (mini language)  
+> always use 8bits, leading 0s
+> ordinal value, decimal conversion of any character's binary
+```
+format(#, '0>8b')
+ord(any single character string)
+chr(any ordinal number)
+int('binary', 2 (base 2))
+
+```
+
