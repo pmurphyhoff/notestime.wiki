@@ -190,3 +190,52 @@ myStr[0:3]
 myStr[0:-1]
 #start, stop, step
 ```
+
+
+# Day 2  
+## morning  
+### FizzBuzz  
+> number from the user and prints it (the number) if it isn’t divisible by 3 or 5. For multiples of 3 print 'fizz' instead. For multiples of 5 print 'buzz' instead. For multiples of 3 and 5 print 'fizzbuzz'  
+```
+#!/usr/bin/env python3 
+input = int(input("Provide a number: "))
+answer1 = input % 3
+if answer1 == 0:
+  answer2 = input % 5
+  if answer2 == 0:
+  print("fizzbuzz")
+  else:
+  continue
+print("Fizz")
+elif answer1 % 5 
+print("buzz")
+else print(input)
+```
+### Correct answer  
+```
+#!/usr/bin/env python3
+
+user = int(input())
+
+if user % 3 == 0 and user % 5 == 0:
+print('fizzbuzz')
+elif user % 3 == 0:
+print('fizz')
+elif user % 5 == 0:
+print('buzz')
+else:
+print(user)
+```
+### Number guesser  
+> implement guess_number so that it repeatedly asks the user for a number between 0 and 100 inclusive  
+> > if correct, n will print win and exit
+> > otherwise, too high or too low
+```
+#!/usr/bin/env python3
+
+def guess_number(n):
+    pass
+
+guess_number(23)
+
+```
