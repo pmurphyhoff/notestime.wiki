@@ -452,3 +452,7 @@ with open('school_prompt.txt', 'r') as fp:
 
 ```
 ### https://www.codewars.com/dashboard   
+
+
+# Day 3  
+## morning  
