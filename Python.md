@@ -311,4 +311,6 @@ chr(any ordinal number)
 int('binary', 2 (base 2))
 
 ```
-
+## afternoon  
+### practical 1-2  
+> 
