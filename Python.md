@@ -451,4 +451,4 @@ with open('school_prompt.txt', 'r') as fp:
             p_words.append(i)
 
 ```
-### codewars.com  
+### https://www.codewars.com/dashboard   
