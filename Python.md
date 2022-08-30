@@ -395,3 +395,60 @@ fp.writelines(['yee\n', 't\n', 'haw\n'])
 ### runestone academy  
 > python  
 > > foundations of python programming  
+#### examples  
+```
+#number1
+#length of chars in file
+with open('travel_plans.txt', 'r') as fp:
+    data = fp.read()
+    num = len(data)
+
+
+#number2
+#number of words
+with open('emotion_words.txt','r') as fp:
+    str = fp.read()
+    str2 = str.split()
+    num_words = len(str2)
+
+#number3
+#number of lines in file
+with open('school_prompt.txt', 'r') as fp:
+    num_lines = len(fp.readlines())
+
+#number4
+#first 30 chars
+with open('school_prompt.txt' , 'r') as fp:
+    beginning_chars = fp.read(30)
+
+#number5
+#every third word in a new list
+three =[]
+with open('school_prompt.txt','r') as fp:
+    for i in fp:
+            three.append(i.split()[2])
+
+#number6
+#first word of every line
+emotions = []
+with open('emotion_words.txt','r') as fp:
+    for i in fp:
+        emotions.append(i.split()[0])
+
+#number7
+#first 33 chars assigned
+with open('travel_plans.txt','r') as fp:
+    first_chars = fp.read()[:33]
+
+#number8
+#all words with p in it
+p_words = []
+
+with open('school_prompt.txt', 'r') as fp:
+    words = fp.read().split()
+    for i in words:
+        if 'p' in i:
+            p_words.append(i)
+
+```
+### codewars.com  
