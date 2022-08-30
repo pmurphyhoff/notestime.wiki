@@ -196,7 +196,7 @@ myStr[0:-1]
 
 # Day 2  
 ## morning  
-### FizzBuzz  
+### FizzBuzz exercise  
 > number from the user and prints it (the number) if it isn’t divisible by 3 or 5. For multiples of 3 print 'fizz' instead. For multiples of 5 print 'buzz' instead. For multiples of 3 and 5 print 'fizzbuzz'  
 ```
 #!/usr/bin/env python3 
@@ -213,7 +213,7 @@ elif answer1 % 5
 print("buzz")
 else print(input)
 ```
-### Correct answer  
+> correct answer    
 ```
 #!/usr/bin/env python3
 
@@ -228,7 +228,7 @@ print('buzz')
 else:
 print(user)
 ```
-### Number guesser  
+### Number guesser exercise   
 > implement guess_number so that it repeatedly asks the user for a number between 0 and 100 inclusive  
 > > if correct, n will print win and exit
 > > otherwise, too high or too low
@@ -249,7 +249,7 @@ print("too high")
 elif n < 23:
 print('too low')
 ```
-### correct answer  
+> correct answer   
 ```
 #!/usr/bin/env python3
 
@@ -267,7 +267,7 @@ print('too high')
 guess_number(23)
 
 ```
-### for grading the test, vim deliverable.py and run python3 checker.py in the appropriate directory  
+> for grading the test, vim deliverable.py and run python3 checker.py in the appropriate directory   
 ### list exercise part 1   
 
 ```
