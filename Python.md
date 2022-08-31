@@ -494,5 +494,12 @@ print(myDict)
 ```
 
 ### slicing  
-> used to [start : stop : step] through something
+> used to [start : stop : step] through something  
 
+## afternoon  
+### practice test  
+```
+#!/usr/bin/env python3
+def q1(floatstr):
+given a floatstr, comma separated string of floats, return a list with each of the floats in the 
+```
