@@ -473,7 +473,7 @@ def maps(a):
     for i in a:
         num.append(i * 2)
     return num
-
-
-
 ```
+
+### slicing  
+> used to [start : stop : step]
