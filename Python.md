@@ -456,8 +456,7 @@ with open('school_prompt.txt', 'r') as fp:
 
 # Day 3  
 ## morning  
-### practice exam  
-> 
+### exercises  
 
 ```
 #removes exclamations
@@ -474,6 +473,26 @@ def maps(a):
         num.append(i * 2)
     return num
 ```
+```
+#within a random string, return a number
+string = 'tngkignsdjkgndk9ffsdffseeg'
+myList = list(string)
+
+for char in myList:
+if char.isnumeric():
+print('Number found:{} '.format(char))
+
+#within a random string, create dictionary 
+myDict = {}
+for char in myList:
+if char is not in myDict:
+myDict[char] = 1
+else:
+myDict[char] +=1
+print(myDict)
+
+```
 
 ### slicing  
-> used to [start : stop : step]
+> used to [start : stop : step] through something
+
