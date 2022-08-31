@@ -456,3 +456,10 @@ with open('school_prompt.txt', 'r') as fp:
 
 # Day 3  
 ## morning  
+### practice exam  
+> 
+
+```
+
+
+```
