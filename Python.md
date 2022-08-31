@@ -460,6 +460,20 @@ with open('school_prompt.txt', 'r') as fp:
 > 
 
 ```
+#removes exclamations
+def remove_exclamation_marks(s):
+    #your code here
+    s_list = s.split('!')
+    s = ''.join(s_list)
+    return s
+
+#double an array
+def maps(a):
+    num = []
+    for i in a:
+        num.append(i * 2)
+    return num
+
 
 
 ```
