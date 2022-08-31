@@ -183,7 +183,7 @@ for i in range(0,10):
 print(i)
 list(range(10,0,-1))
 ```
-###list slicing
+### list slicing  
 > any iterable object
 ```
 myStr = 'the quick brown fox jumps over the lazy dog'
@@ -290,7 +290,7 @@ l[c] = str(255-int(i))
 ```
 def inverted(l):
 newList = []
-for i in l:
+for i in l:###list slicing
 newList.append(str(255-int(i)))
 return newList
 
