@@ -499,7 +499,155 @@ print(myDict)
 ## afternoon  
 ### practice test  
 ```
-#!/usr/bin/env python3
 def q1(floatstr):
-given a floatstr, comma separated string of floats, return a list with each of the floats in the 
+  4     '''
+  5     TLO: 112-SCRPY002, LSA 3,4
+  6     Given the floatstr, which is a comma separated string of
+  7     floats, return a list with each of the floats in the 
+  8     argument as elements in the list.
+  9     '''
+ 10     pass
+ 11     myList = []
+ 12     newList = []
+ 13     myList = floatstr.split(',')
+ 14     for num in myList:
+ 15         newList.append(float(num))
+ 16     return newList
+
+def q2(*args):
+ 20     '''
+ 21     TLO: 112-SCRPY006, LSA 3
+ 22     TLO: 112-SCRPY007, LSA 4
+ 23     Given the variable length argument list, return the average
+ 24     of all the arguments as a float
+ 25     '''
+ 26     pass
+ 27     num = sum(args) / len(args)
+ 28     float(num)
+ 29     return num
+
+def q3(lst,n):
+ 32     '''
+ 33     TLO: 112-SCRPY004, LSA 3
+ 34     Given a list (lst) and a number of items (n), return a new 
+ 35     list containing the last n entries in lst.
+ 36     '''
+ 37     pass
+ 38 
+ 39     newList = lst[-n:]
+ 40     return newList
+
+def q4(strng):
+ 43     '''
+ 44     TLO: 112-SCRPY004, LSA 1,2
+ 45     TLO: 112-SCRPY006, LSA 3
+ 46     Given an input string, return a list containing the ordinal numbers of 
+ 47     each character in the string in the order found in the input string.
+ 48     '''
+ 49     pass
+ 50 
+ 51     newString = []
+ 52     for char in strng:
+ 53         ordString = ord(char)
+ 54         newString.append(ordString)
+ 55     return newString
+
+def q5(strng):
+ 59     '''
+ 60     TLO: 112-SCRPY002, LSA 1,3
+ 61     TLO: 112-SCRPY004, LSA 2
+ 62     Given an input string, return a tuple with each element in the tuple
+ 63     containing a single word from the input string in order.
+ 64     '''
+ 65     pass
+
+def q6(catalog, order):
+ 75     '''
+ 76     TLO: 112-SCRPY007, LSA 2
+ 77     Given a dictionary (catalog) whose keys are product names and values are product
+ 78     prices per unit and a list of tuples (order) of product names and quantities,
+ 79     compute and return the total value of the order.
+ 80 
+ 81     Example catalog:
+ 82     {
+ 83         'AMD Ryzen 5 5600X': 289.99,
+ 84         'Intel Core i9-9900K': 363.50,
+ 85         'AMD Ryzen 9 5900X': 569.99
+ 86     }
+ 87 
+ 88     Example order:
+ 89     [
+ 90         ('AMD Ryzen 5 5600X', 5), 
+ 91         ('Intel Core i9-9900K', 3)
+ 92     ]
+ 93 
+ 94     Example result:
+ 95     2540.45 
+ 96 
+ 97     How the above result was computed:
+ 98     (289.99 * 5) + (363.50 * 3)
+ 99     '''
+100     pass
+
+102 def q7(filename):
+103     '''
+104     TLO: 112-SCRPY005, LSA 1
+105     Given a filename, open the file and return the length of the first line 
+106     in the file excluding the line terminator.
+107     '''
+108     pass
+
+def q8(filename,lst):
+116     '''
+117     TLO: 112-SCRPY003, LSA 1
+118     TLO: 112-SCRPY004, LSA 1,2
+119     TLO: 112-SCRPY005, LSA 1
+120     Given a filename and a list, write each entry from the list to the file
+121     on separate lines until a case-insensitive entry of "stop" is found in 
+122     the list. If "stop" is not found in the list, write the entire list to 
+123     the file on separate lines.
+124     '''
+125     pass
+
+def q9(miltime):
+131     '''
+132     TLO: 112-SCRPY003, LSA 1
+133     Given the military time in the argument miltime, return a string 
+134     containing the greeting of the day.
+135     0300-1159 "Good Morning"
+136     1200-1559 "Good Afternoon"
+137     1600-2059 "Good Evening"
+138     2100-0259 "Good Night"
+139     '''
+140     pass
+141 
+142 
+143     if miltime >= 300 and miltime <= 1159:
+144         return "Good Morning"
+145     elif miltime >= 1200 and miltime <= 1559:
+146         return "Good Afternoon"
+147     elif miltime >= 1600 and miltime <= 2059:
+148         return "Good Evening"
+149     elif miltime >= 2100 and miltime <= 259:
+150         return "Good Night"
+
+def q10(numlist):
+154     '''
+155     TLO: 112-SCRPY003, LSA 1
+156     TLO: 112-SCRPY004, LSA 1
+157     Given the argument numlist as a list of numbers, return True if all 
+158     numbers in the list are NOT negative. If any numbers in the list are
+159     negative, return False.
+160     '''
+161     pass
+162     c = 0
+163     for num in numlist:
+164         if num > 0:
+165             c += 1
+166         elif num < 0:
+167             c += 0
+168     if c == len(numlist):
+169         return True
+170     else:
+171         return False
 ```
