@@ -597,6 +597,7 @@ def q6(catalog, order):
 107     '''
 108     pass
 
+
 def q8(filename,lst):
 116     '''
 117     TLO: 112-SCRPY003, LSA 1
