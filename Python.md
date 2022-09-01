@@ -1,3 +1,5 @@
+### https://cctc.cybbh.io/students/students/latest/Day_0_Setup.html#_vta_account_creation  
+> Student Setup Guide  
 ### https://git.cybbh.space/programming/python/public/-/blob/master/activities/Python_Student_Handbook/PyStuHBK.adoc  
 > Student handbook
 # Day 1  
