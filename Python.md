@@ -750,62 +750,102 @@ return all(map(lambda x: x >= 0, numlist))
 ### practice exam 2 answers  
 ```
 def q1(sentence):
+return ' '.join(sentence.split()[::-1])
 
+#or 
 
+return ' '.join(reversed(sentence.split()))
 
 
 def q2(n):
+return '{:,}'.format(n)
 
+#or 
 
-
+return f'{n:,}'
 
 def q3(lst0, lst1):
-
-
+return sorted(lst0+lst1, reverse=True)
 
 
 def q4(s1, s2, s3):
+mySum = (s1+s2+s3)
+if mySum/3 > 50:
+return 'GO'
+else:
+return 'NOGO'
 
+#or
 
-
-
+return ['NOGO' , 'GO']{int(((s1+s2+s3)/3000001)//50)]
+#if you want to be jackass
 
 def q5(integer, limit):
+multiples = []
+for i in range(0,limit+1,integer):
+if ```(i%integer==0) and``` (i%2==0):
+multiples.append(i)
+return multiples
 
+#or
 
-
-
+return [i for i in range(0,limit+1,integer) if (i%2==0)]
 
 def q6(f0, f1):
+with open(f0, 'r') as fp0:
+with open(f1, 'r') as fp1:
+lines0 = fp0.readlines()
+lines1 = fp1.readlines()
+diffs = []
+for c, i in enumerate(lines0);
+if i != lines1[c]:
+diffs.append[c]
+return diffs
 
+#or 
 
-
-
+c = 0
+diffs = []
+for i in lines0:
+if i != lines1[c]:
+diffs.append(c)
+c+=1
+return diffs
 
 def q7(lst):
-
-
-
+seen = set()
+for i in seen:
+if i in seen:
+return i
+else:
+seen.add(i)
 
 
 def q8(strng):
-
-
-
+return len(min(strng.split(), key=len))
 
 
 def q9(strng):
-
-
-
+chars = []
+for i in strng:
+if i.isnumeric():
+chars.append(i)
+return chr(int(''.join(chars)))
+#isalpha, isalnum, isnumeric
 
 
 def q10(arr):
+for c,i in enumerate(arr):
+if i+1 != arr[c+1]:
+return arr[c+1]
+return None
 
+#or 
 
-
-
-
+c = 0
+for i in arr:
+if i+1 != arr[c+1]:
+return arr[c+1]
+c+=1
 
 ```
-
