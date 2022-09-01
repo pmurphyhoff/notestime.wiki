@@ -747,7 +747,10 @@ return True
 return all(map(lambda x: x >= 0, numlist))
 ```
 
-### practice exam 2  
+### practice exam 2 answers  
+```
 
 
+
+```
 
