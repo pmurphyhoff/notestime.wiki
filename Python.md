@@ -851,3 +851,307 @@ return arr[c+1]
 c+=1
 
 ```
+```
+  1 #!/usr/bin/env python3
+  2 
+  3 def q1(floatstr):
+  4     '''
+  5     TLO: 112-SCRPY002, LSA 3,4
+  6     Given the floatstr, which is a comma separated string of
+  7     floats, return a list with each of the floats in the 
+  8     argument as elements in the list.
+  9     '''
+ 10     pass
+ 11     myList = []
+ 12     newList = []
+ 13     myList = floatstr.split(',')
+ 14     for num in myList:
+ 15         newList.append(float(num))
+ 16     return newList
+ 17 
+ 18 
+ 19 def q2(*args):
+ 20     '''
+ 21     TLO: 112-SCRPY006, LSA 3
+ 22     TLO: 112-SCRPY007, LSA 4
+ 23     Given the variable length argument list, return the average
+ 24     of all the arguments as a float
+ 25     '''
+ 26     pass
+ 27     num = sum(args) / len(args)
+ 28     float(num)
+ 29     return num
+ 30 
+ 31 def q3(lst,n):
+ 32     '''
+ 33     TLO: 112-SCRPY004, LSA 3
+ 34     Given a list (lst) and a number of items (n), return a new 
+ 35     list containing the last n entries in lst.
+ 36     '''
+ 37     pass
+ 38 
+ 39     newList = lst[-n:]
+ 40     return newList
+ 41 
+ 42 def q4(strng):
+ 43     '''
+ 44     TLO: 112-SCRPY004, LSA 1,2
+ 45     TLO: 112-SCRPY006, LSA 3
+ 46     Given an input string, return a list containing the ordinal numbers of 
+ 47     each character in the string in the order found in the input string.
+ 48     '''
+ 49     pass
+ 50 
+ 51     newString = []
+ 52     for char in strng:
+ 53         ordString = ord(char)
+ 54         newString.append(ordString)
+ 55     return newString
+ 56 
+ 57 
+ 58 def q5(strng):
+ 59     '''
+ 60     TLO: 112-SCRPY002, LSA 1,3
+ 61     TLO: 112-SCRPY004, LSA 2
+ 62     Given an input string, return a tuple with each element in the tuple
+ 63     containing a single word from the input string in order.
+ 64     '''
+ 65     pass
+ 66     '''
+ 67     newTuple = ()
+ 68     #for word in strng:
+ 69     newString = strng.split()
+ 70     
+ 71     return newTuple
+ 72     '''
+ 73 
+ 74 def q6(catalog, order):
+ 75     '''
+ 76     TLO: 112-SCRPY007, LSA 2
+ 77     Given a dictionary (catalog) whose keys are product names and values are product
+ 78     prices per unit and a list of tuples (order) of product names and quantities,
+ 79     compute and return the total value of the order.
+ 80 
+ 81     Example catalog:
+ 82     {
+ 83         'AMD Ryzen 5 5600X': 289.99,
+ 84         'Intel Core i9-9900K': 363.50,
+ 85         'AMD Ryzen 9 5900X': 569.99
+ 86     }
+ 87 
+ 88     Example order:
+ 89     [
+ 90         ('AMD Ryzen 5 5600X', 5), 
+ 91         ('Intel Core i9-9900K', 3)
+ 92     ]
+ 93 
+ 94     Example result:
+ 95     2540.45 
+ 96 
+ 97     How the above result was computed:
+ 98     (289.99 * 5) + (363.50 * 3)
+ 99     '''
+100     pass
+101 
+102 def q7(filename):
+103     '''
+104     TLO: 112-SCRPY005, LSA 1
+105     Given a filename, open the file and return the length of the first line 
+106     in the file excluding the line terminator.
+107     '''
+108     pass
+109     '''
+110     with open('filename', 'r') as fp:
+111         lineOne = len(fp.readlines(1))
+112     return lineOne
+113     '''
+114 
+115 def q8(filename,lst):
+116     '''
+117     TLO: 112-SCRPY003, LSA 1
+118     TLO: 112-SCRPY004, LSA 1,2
+119     TLO: 112-SCRPY005, LSA 1
+120     Given a filename and a list, write each entry from the list to the file
+121     on separate lines until a case-insensitive entry of "stop" is found in 
+122     the list. If "stop" is not found in the list, write the entire list to 
+123     the file on separate lines.
+124     '''
+125     pass
+126 
+127 def q9(miltime):
+128     '''
+129     TLO: 112-SCRPY003, LSA 1
+130     Given the military time in the argument miltime, return a string 
+131     containing the greeting of the day.
+132     0300-1159 "Good Morning"
+133     1200-1559 "Good Afternoon"
+134     1600-2059 "Good Evening"
+135     2100-0259 "Good Night"
+136     '''
+137     pass
+138 
+139 
+140     if miltime >= 300 and miltime <= 1159:
+141         return "Good Morning"
+142     elif miltime >= 1200 and miltime <= 1559:
+143         return "Good Afternoon"
+144     elif miltime >= 1600 and miltime <= 2059:
+145         return "Good Evening"
+146     elif miltime >= 2100 and miltime <= 259:
+147         return "Good Night"
+148 
+149 
+150 def q10(numlist):
+151     '''
+152     TLO: 112-SCRPY003, LSA 1
+153     TLO: 112-SCRPY004, LSA 1
+154     Given the argument numlist as a list of numbers, return True if all 
+155     numbers in the list are NOT negative. If any numbers in the list are
+156     negative, return False.
+157     '''
+158     pass
+159     c = 0
+160     for num in numlist:
+161         if num > 0:
+162             c += 1
+163         elif num < 0:
+164             c += 0
+165     if c == len(numlist):
+166         return True
+167     else:
+168         return False
+
+```
+```
+ 1 #!/usr/bin/env python3
+  2 
+  3 def q1(sentence):
+  4     '''
+  5     Given a string of multiple words separated by single spaces,
+  6     return a new string with the sentence reversed. The words
+  7     themselves should remain as they are. For example, given
+  8     'it is accepted as a masterpiece on strategy', the returned
+  9     string should be 'strategy on masterpiece a as accepted is it'.
+ 10     '''
+ 11     pass
+ 12     newList = sentence.split()
+ 13     reverseSent = ' '.join(reversed(newList))
+ 14     return reverseSent
+ 15 
+ 16 
+ 17 def q2(n):
+ 18     '''
+ 19     Given a positive integer, return its string representation with
+ 20     commas seperating groups of 3 digits. For example, given 65535
+ 21     the returned string should be '65,535'.
+ 22     '''
+ 23     pass
+ 24     posInt = '{:,}'.format(n)
+ 25     return posInt
+ 26 
+ 27 def q3(lst0, lst1):
+ 28     '''
+ 29     Given two lists of integers, return a sorted list that contains
+ 30     all integers from both lists in descending order. For example,
+ 31     given [3,4,9] and [8,1,5] the returned list should be [9,8,5,4,3,1].
+ 32     The returned list may contain duplicates.
+ 33     '''
+ 34     pass
+ 35     orderL = []
+ 36     for i in lst0:
+ 37         orderL.append(i)
+ 38     for i in lst1:
+ 39         orderL.append(i)
+ 40     return list(reversed(sorted(orderL)))
+ 41 
+ 42 def q4(s1,s2,s3):
+ 43     '''
+ 44     Given 3 scores in the range [0-100] inclusive, return 'GO' if
+ 45     the average score is greater than 50. Otherwise return 'NOGO'.
+ 46     '''
+ 47     pass
+ 48     if ((s1 + s2 + s3) / 3) > 50:
+ 49         return 'GO'
+ 50     else:
+ 51         return 'NOGO'
+ 52 
+ 53 def q5(integer, limit):
+ 54     '''
+ 55     Given an integer and limit, return a list of even multiples of the
+ 56     integer up to and including the limit. For example, if integer==3 and
+ 57     limit==30, the returned list should be [0,6,12,18,24,30]. Note, 0 is
+ 58     a multiple of any integer except 0 itself.
+ 59     '''
+ 60     pass
+ 61     evenL = []
+ 62     multiL = list(range(0, limit + 1, integer))
+ 63     for i in multiL:
+ 64         if i % 2 == 0:
+ 65             evenL.append(i)
+ 66     return evenL
+ 67 
+ 68 
+ 69 
+ 70 def q6(f0, f1):
+ 71     '''
+ 72     Given two filenames, return a list whose elements consist of line 
+ 73     numbers for which the two files differ. The first line is considered 
+ 74     line 0.
+ 75     '''
+ 76     pass
+ 77     '''
+ 78     diffL = []
+ 79     c = 0
+ 80     for line in f0:
+ 81         with open(f0, 'r') as fp:
+ 82             first = fp.readlines()
+ 83     
+ 84     for line in f1:
+ 85         with open(f1, 'r') as fp2:
+ 86             second = fp2.readlines()
+ 87         
+ 88     if first[c] ==   
+ 89             
+ 90     return diffL
+ 91     '''
+ 92 
+ 93 
+ 94 def q7(lst):
+ 95     '''
+ 96     Return the first duplicate value in the given list.
+ 97     For example, if given [5,7,9,1,3,7,9,5], the returned value should
+ 98     be 7.
+ 99     '''
+100     pass
+101     mySet = set(lst)
+102     for number in mySet:
+103         number in mySet
+104 
+105 
+106 
+107 def q8(strng):
+108     '''
+109     Given a sentence as a string with words being separated by a single space,
+110     return the length of the shortest word.
+111     '''
+112     pass
+113 
+114 def q9(strng):
+115     '''
+116     Given an alphanumeric string, return the character whose ascii value
+117     is that of the integer represenation of all of the digits in the string
+118     concatenated in the order in which they appear. For example, given
+119     'hell9oworld7', the returned character should be 'a' which has
+120     the ascii value of 97.
+121     '''
+122     pass
+123 
+124 def q10(arr):
+125     '''
+126     Given a list of positive integers sorted in ascending order, return
+127     the first non-consecutive value. If all values are consecutive, return
+128     None. For example, given [1,2,3,4,6,7], the returned value should be 6. 
+129     '''
+130     pass
+
+```
