@@ -654,7 +654,7 @@ def q10(numlist):
 ```
 # Day 4  
 ## morning  
-# practice exam 1 answers
+### practice exam 1 answers  
 ```
 def q1(floatstr):
 newList = []
@@ -704,13 +704,50 @@ def q5(strng):
 return tuple(strng.split())
 
 
-def q6():
+def q6(catalog, order):
+total = 0
+for product, quantity in order:
+total += catalog[product] * quantity
+return total
 
 
+def q7(filename):
+with open(filename, 'r') as fp:
+return len(fp.readlines()[0]) - 1
 
 
+def q8(filename,lst):
+with open(filename, 'w') as fp:
+for i in lst:
+if i.lower() == 'stop':
+break
+else:
+fp.write(f'{i}\n')
 
 
+def q9(miltime):
+if miltime >= 300 and miltime <= 1159:
+return "Good Morning"
+elif miltime >= 1200 and miltime <= 1559:
+return "Good Afternoon"
+elif miltime >= 1600 and miltime <= 2059:
+return "Good Evening"
+elif miltime >= 2100 and miltime <= 259:
+return "Good Night"
 
 
+def q10(numlist):
+for i in numlist:
+if i < 0:
+return False
+return True
+
+#or
+
+return all(map(lambda x: x >= 0, numlist))
 ```
+
+### practice exam 2  
+
+
+
