@@ -652,3 +652,65 @@ def q10(numlist):
 170     else:
 171         return False
 ```
+# Day 4  
+## morning  
+# practice exam 1 answers
+```
+def q1(floatstr):
+newList = []
+for i in floatstr.split(','):
+newList.append(float(i))
+return newList
+
+#or 
+
+return [float(i) for i in floatstr.split(',')]
+
+#or
+# map, takes an iterable, performs a function to it, returns map object
+return list(map(float, floatstr.split(',')))
+
+def q2(*args):
+return sum(args)/len(args)
+
+#or 
+newSum = 0
+for i in args:
+s += i
+return newSum/len(args)
+
+
+def q3(lst,n):
+return lst[-n:]
+
+
+def q4():
+return list(map(ord, strng))
+
+#or
+
+return [ord(i) for i in strng]
+
+#or 
+
+
+newList = []
+for i in strng:
+newList.append(ord(i))
+return newList
+
+
+def q5(strng):
+return tuple(strng.split())
+
+
+def q6():
+
+
+
+
+
+
+
+
+```
