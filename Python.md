@@ -749,6 +749,61 @@ return all(map(lambda x: x >= 0, numlist))
 
 ### practice exam 2 answers  
 ```
+def q1(sentence):
+
+
+
+
+def q2(n):
+
+
+
+
+def q3(lst0, lst1):
+
+
+
+
+def q4(s1, s2, s3):
+
+
+
+
+
+def q5(integer, limit):
+
+
+
+
+
+def q6(f0, f1):
+
+
+
+
+
+def q7(lst):
+
+
+
+
+
+def q8(strng):
+
+
+
+
+
+def q9(strng):
+
+
+
+
+
+def q10(arr):
+
+
+
 
 
 
