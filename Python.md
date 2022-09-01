@@ -746,7 +746,7 @@ return True
 
 return all(map(lambda x: x >= 0, numlist))
 ```
-
+## afternoon
 ### practice exam 2 answers  
 ```
 def q1(sentence):
