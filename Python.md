@@ -5,8 +5,8 @@
 # Day 1  
 ## morning
 * ssh tunneling 
-* indoc for mh
-* tngs vs mh
+* indoc for moran hall
+* tngs vs moran hall
 * food and drinks in class
 ## afternoon  
 ### overview  
@@ -502,57 +502,55 @@ print(myDict)
 ### practice test  
 ```
 def q1(floatstr):
-  4     '''
-  5     TLO: 112-SCRPY002, LSA 3,4
-  6     Given the floatstr, which is a comma separated string of
-  7     floats, return a list with each of the floats in the 
-  8     argument as elements in the list.
-  9     '''
- 10     pass
- 11     myList = []
- 12     newList = []
- 13     myList = floatstr.split(',')
- 14     for num in myList:
- 15         newList.append(float(num))
- 16     return newList
+'''
+TLO: 112-SCRPY002, LSA 3,4
+Given the floatstr, which is a comma separated string of
+floats, return a list with each of the floats in the 
+argument as elements in the list.
+'''
+pass
+myList = []
+newList = []
+myList = floatstr.split(',')
+for num in myList:
+newList.append(float(num))
+return newList
 
 def q2(*args):
- 20     '''
- 21     TLO: 112-SCRPY006, LSA 3
- 22     TLO: 112-SCRPY007, LSA 4
- 23     Given the variable length argument list, return the average
- 24     of all the arguments as a float
- 25     '''
- 26     pass
- 27     num = sum(args) / len(args)
- 28     float(num)
- 29     return num
+'''
+TLO: 112-SCRPY006, LSA 3
+TLO: 112-SCRPY007, LSA 4
+Given the variable length argument list, return the average
+of all the arguments as a float
+'''
+pass
+num = sum(args) / len(args)
+float(num)
+return num
 
 def q3(lst,n):
- 32     '''
- 33     TLO: 112-SCRPY004, LSA 3
- 34     Given a list (lst) and a number of items (n), return a new 
- 35     list containing the last n entries in lst.
- 36     '''
- 37     pass
- 38 
- 39     newList = lst[-n:]
- 40     return newList
+'''
+TLO: 112-SCRPY004, LSA 3
+Given a list (lst) and a number of items (n), return a new 
+list containing the last n entries in lst.
+'''
+pass
+newList = lst[-n:]
+return newList
 
 def q4(strng):
- 43     '''
- 44     TLO: 112-SCRPY004, LSA 1,2
- 45     TLO: 112-SCRPY006, LSA 3
- 46     Given an input string, return a list containing the ordinal numbers of 
- 47     each character in the string in the order found in the input string.
- 48     '''
- 49     pass
- 50 
- 51     newString = []
- 52     for char in strng:
- 53         ordString = ord(char)
- 54         newString.append(ordString)
- 55     return newString
+'''
+TLO: 112-SCRPY004, LSA 1,2
+TLO: 112-SCRPY006, LSA 3
+Given an input string, return a list containing the ordinal numbers of 
+each character in the string in the order found in the input string.
+'''
+pass
+newString = []
+for char in strng:
+ordString = ord(char)
+newString.append(ordString)
+return newString
 
 def q5(strng):
  59     '''
