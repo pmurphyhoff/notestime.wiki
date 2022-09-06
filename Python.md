@@ -973,5 +973,5 @@ c+=1
 
 
 # Test  
-### make sure to check github, scripts from class, student handbook and internet  
+### make sure to check github, scripts from class, student handbook, baseball card and internet  
 ### keep track of time  
