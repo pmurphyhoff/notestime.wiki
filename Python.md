@@ -968,9 +968,27 @@ c+=1
 # Day 5  
 ## morning  
 ### review  
-
-
-
+> for splitting each word, use split, for each letter, use list  
+> string.split() and ''.join(string)  
+> for index you can double up  
+> f'{mySplit[0][0]}{mySplit[1][0]}{mySplit[2][:5]}@nsa.spy'  
+> y =mx + b, m is 3, x is 12, b is 4, y = 3(12) + 4  
+> return y  
+> "192.168.28.3", between 192.168.28.0 and 192.168.28.32  
+> ip.split('.')[-1] for last octet  
+> be careful of type object
+> range(0,10,2) start stop step and then list it  
+> lists and dictionaries are mutable  
+> if it asks for the same list, modify the list, don't return anything  
+> iterating through dictionaries, pull out keys  
+> cannot have duplicate keys, can have duplicate values  
+> to pull out values, reference by index  
+> myDict = {}, for i in myStr: if i in myDict: myDict[i] += 1, else: myDict[i] = 1   
+> file io, with open(file, 'r') as fp:, print(fp.read())  
+> to copy from one file to another- open and lines = fp.read(), open next file with write, fp1.write(lines)  
+> myEmail = aaron.a.aaronson@gmail.com, myEmail.split('@')  
+> [:-1], everything but the last  
+> 
 
 # Test  
 ### make sure to check github, scripts from class, student handbook, baseball card and internet  
