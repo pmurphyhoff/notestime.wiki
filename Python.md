@@ -970,13 +970,13 @@ c+=1
 ### review  
 > for splitting each word, use split, for each letter, use list  
 > string.split() and ''.join(string)  
-> for index you can double up  
+> for index you can double up, [0][0]  
 > f'{mySplit[0][0]}{mySplit[1][0]}{mySplit[2][:5]}@nsa.spy'  
 > y =mx + b, m is 3, x is 12, b is 4, y = 3(12) + 4  
 > return y  
 > "192.168.28.3", between 192.168.28.0 and 192.168.28.32  
 > ip.split('.')[-1] for last octet  
-> be careful of type object
+> be careful of type object  
 > range(0,10,2) start stop step and then list it  
 > lists and dictionaries are mutable  
 > if it asks for the same list, modify the list, don't return anything  
@@ -988,7 +988,11 @@ c+=1
 > to copy from one file to another- open and lines = fp.read(), open next file with write, fp1.write(lines)  
 > myEmail = aaron.a.aaronson@gmail.com, myEmail.split('@')  
 > [:-1], everything but the last  
-> 
+> *args is stored as a tuple, with the elements passed in order  
+> enumerate for comparing two lists  
+> list0 = ['this' 'is' 'my' 'list'] and list1 = ['this' 'is' 'my' 'string']  
+> for c,i in enumerate(list0), if i == list1[c], print(f'Index {c} is the same') elif i != list1(c), print(f'Index {c} is different\nFirst list: {i}\nSecond list: {list1[c]}\n')  
+> for i in myStr: if i.isnumeric(): newList.append(i), int(''.join(newList))   
 
 # Test  
 ### make sure to check github, scripts from class, student handbook, baseball card and internet  
