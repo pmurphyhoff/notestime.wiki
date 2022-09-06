@@ -993,7 +993,7 @@ c+=1
 > list0 = ['this' 'is' 'my' 'list'] and list1 = ['this' 'is' 'my' 'string']  
 > for c,i in enumerate(list0), if i == list1[c], print(f'Index {c} is the same') elif i != list1(c), print(f'Index {c} is different\nFirst list: {i}\nSecond list: {list1[c]}\n')  
 > for i in myStr: if i.isnumeric(): newList.append(i), int(''.join(newList))   
-
-# Test  
+## afternoon  
+### Test  
 ### make sure to check github, scripts from class, student handbook, baseball card and internet  
 ### keep track of time  
