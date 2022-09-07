@@ -48,3 +48,21 @@
 > egrep (options) (pattern) (file)  
 > wc -l, word count on line  
 > -A after, -B before (context grep)  
+### regex  
+> Character Class/Range (.,w,d,s)  
+> Quantifiers (+, {#}, *, ?)  
+> Anchors (^, $, \b)  
+> ^((25[0-5]|(2[0-4]|1\d|[1-9]|)\d)\.?\b){4}$ for ips  
+### brace expansion  
+> ls 11{23,24,45,46}  
+> preamble + postamble  
+> mkdir dir{1..5}  
+### processes and memory  
+> ps -elf, pkill (name), kill (PID)  
+> -HUP  
+### cut  
+> 
+### command chaining operators  
+> & background, ; multiple in one, && and, || or, ! not, | pipe  
+### redirection operators  
+> > creates, >> appends, 2>(>) stderr output, &> stderr and stdout, < use file as input, << text as input, <> file for both  
