@@ -1,4 +1,4 @@
-> Bash Student Guide  
+# Bash Student Guide  
 > https://cted.cybbh.io/tech-college/pns/public/pns/latest/guides/bash_sg.html  
 # Day 1  
 ## morning  
@@ -32,6 +32,11 @@
 ### finding files  
 > locate, sudoupdatedb, whereis, which  
 > find (location) (options) (actions)  
+> options = name, iname, ilname, inum #, size, group, gid, user, uid, maxdepth, type, (a,c,m)time, empty, executable, path, perm  
 
 ## afternoon  
-### 
+### find command  
+> 2>/dev/null to remove errors from screen  
+> {} \; at the end of exec  
+> % = directive, -printf   
+> ```find $HOME -maxdepth 1 -type f -printf '%p %s %u\n' | column -t ```  
