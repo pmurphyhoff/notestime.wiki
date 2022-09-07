@@ -61,7 +61,12 @@
 > ps -elf, pkill (name), kill (PID)  
 > -HUP  
 ### cut  
-> 
+> -d: (delimiter = :)   
+> -d: -f1 (before first instance of delimiter)  
+> -d: -f1- (before first instance and anything up to next)  
+> -d: -f1- -s (before first and up to next, without lines including delimiter)  
+> -f[# or range] (only third field, delimited by space)  
+> -c[# or range] (characters in line)  
 ### command chaining operators  
 > & background, ; multiple in one, && and, || or, ! not, | pipe  
 ### redirection operators  
