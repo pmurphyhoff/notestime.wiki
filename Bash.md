@@ -39,4 +39,12 @@
 > 2>/dev/null to remove errors from screen  
 > {} \; at the end of exec  
 > % = directive, -printf   
-> ```find $HOME -maxdepth 1 -type f -printf '%p %s %u\n' | column -t ```  
+> ```find $HOME -maxdepth 1 -type f -printf '%p %s %u\n' | column -t ```   
+> ```find /etc/ -iname *.conf -uid 0 -printf '%f %u\n' 2>/dev/null  ```  
+### grep   
+> options = c, r, R, f, E, o, i, l  
+> egrep, which takes regex and more  
+> egrep -v for inverse  
+> egrep (options) (pattern) (file)  
+> wc -l, word count on line  
+> -A after, -B before (context grep)  
