@@ -65,4 +65,4 @@
 ### command chaining operators  
 > & background, ; multiple in one, && and, || or, ! not, | pipe  
 ### redirection operators  
-> > creates, >> appends, 2>(>) stderr output, &> stderr and stdout, < use file as input, << text as input, <> file for both  
+> (> creates, >> appends, 2>(>) stderr output, &> stderr and stdout, < use file as input, << text as input, <> file for both)  
