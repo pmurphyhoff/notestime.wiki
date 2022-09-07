@@ -1,3 +1,5 @@
+> Bash Student Guide  
+> https://cted.cybbh.io/tech-college/pns/public/pns/latest/guides/bash_sg.html  
 # Day 1  
 ## morning  
 ### introductions and learning objectives  
@@ -16,6 +18,20 @@
 > $HOME vs ~ vs /home/student  
 > history, !number of command, reverse i search (ctrl + r)  
 > tagging, adding a comment to a commmand for reference  
-> 
+### file manipulation  
+> mkdir, rm -rf, touch, ls, cd, pwd, cp, mv, umask    
+> mkdir -p to create nested directories that don't exist  
+> reference previous path you were at, cd -   
+> awk and cut  
+### linking  
+> symbolic, soft links, shortcuts  
+> hard links, address space  
+### file contents  
+> cat, head, tail, more, vim  
+> less or more  
+### finding files  
+> locate, sudoupdatedb, whereis, which  
+> find (location) (options) (actions)  
+
 ## afternoon  
 ### 
