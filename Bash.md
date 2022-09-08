@@ -124,7 +124,7 @@ fi
 > alias (local aliases) -p (global and local)  
 > unalias ls (unset an alias  )  
 ### sed  
-> sed '/.dll/{}x;p;p;p;x}' -i document.txt (alters document.txt, adds 3 empty lines before regex '.dll')  
+> sed '/.dll/{x;p;p;p;x}' -i document.txt (alters document.txt, adds 3 empty lines before regex '.dll')  
 > sed '/stuff/G;/stuff/G' -i document.txt (adds two empty lines after regex)  
 > sed -i -e 's/ANCHOVIES/SAUSAGE/g' pizaster.htm (replace anchovies with sausage)  
 > sed -i '/^#/d' /etc/hosts.allow (remove all lines starting with #)  
