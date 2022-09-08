@@ -74,5 +74,15 @@
 
 # Day 2  
 ## morning  
-### 
+### CTF-d answers  
+```
+#1 mkdir 11{23,34,45,56}
+#2 mkdir $HOME/1123 | touch $HOME/1123/{1,2,3,4,5,6~,7~,8~,9~}.txt
+#3 find $HOME/1123 -iname *.txt
+#4 find $HOME/1123 -iname *.txt | grep -v ~.txt
+#5 find $HOME/1123 -type f -iname "*.txt" -not -iname "*~.txt" -exec cp {} $HOME/CUT \;
+#6 find /var -empty -printf '%i %f\n'
+#7 find / -inum 4026532575 -printf '%f\n' 2>/dev/null
+#8 ls -l $HOME/CUT/{1..5}.txt |cut -d" " -f10 | cut -d'/' -f3  > $HOME/CUT/names
+```
 ## afternoon  
