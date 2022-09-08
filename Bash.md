@@ -114,3 +114,12 @@ do this one;
 fi
 ```
 > to create a variable, (name=whatever it is), reference by $  
+> if you're using numbers, use -lt,-gt (letters), if using strings use ==, > (symbols)  
+### aliases  
+> alias rm='rm -i' (interactive removal)  
+> alias x='cat /etc/passwd'  
+> alias y=$(cat /etc/passwd)  
+> \ls (negates the alias, runs normally)  
+> save to bashrc  
+> alias (local aliases) -p (global and local)  
+> unalias ls (unset an alias  )
