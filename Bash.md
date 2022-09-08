@@ -86,5 +86,31 @@
 #8 ls -l $HOME/CUT/{1..5}.txt |cut -d" " -f10 | cut -d'/' -f3  > $HOME/CUT/names
 man find | egrep "^\s+\-(A|B|C)" for finding options in man pages 
 ```
-### 
 ## afternoon  
+### awk  
+> awk -F: '{print $1}' (first field delimited by :)  
+> awk '{print $2}' (display second field, delimited by space)  
+> awk '{print $0}' (all string data that matches)  
+> awk -options '(condition) {print}' File  
+> awk -F: '($3 == 0 ) {print $1}' /etc/passwd (print field 1 if field 3 = 0)  
+> awk '{print $NF}' (last field of every  line)  
+> awk variables ($N, $F, -v OFS='')  
+> awk as grep, regex (awk -F: '/ubuntu|root/ {print $1,$3,$4,$NF}' /etc/passwd)  
+### sorting  
+> sort (sorts according to position in ASCII table)  
+> -n (numerically) -u (uniquely) -nr (numerically reversed) -k 2,4 (sorts by 2nd column THEN by fourth column) -t (to include field separator)  
+### unique  
+> uniq (sorts uniquely)  
+> -c (include count reading)  
+### conditionals  
+> -e (exists?) -f (exists, is file?) -d (exists, is directory?) -s (exists, is not empty?) -x (exists, is executable?) -w (exists, i can write?)  
+```
+if [[ condition ]]; then 
+execute this;
+elif [[ other ]]; then
+do this instead;
+else
+do this one;
+fi
+```
+> to create a variable, (name=whatever it is), reference by $  
