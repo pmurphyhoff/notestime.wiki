@@ -64,7 +64,7 @@
 > -d: (delimiter = :)   
 > -d: -f1 (before first instance of delimiter)  
 > -d: -f1- (before first instance and anything up to next)  
-> -d: -f1- -s (before first and up to next, without lines including delimiter)  
+> -d: -f1- -s (before first and up to next, suppress lines without delimiter)  
 > -f[# or range] (only third field, delimited by space)  
 > -c[# or range] (characters in line)  
 ### command chaining operators  
@@ -84,5 +84,7 @@
 #6 find /var -empty -printf '%i %f\n'
 #7 find / -inum 4026532575 -printf '%f\n' 2>/dev/null
 #8 ls -l $HOME/CUT/{1..5}.txt |cut -d" " -f10 | cut -d'/' -f3  > $HOME/CUT/names
+man find | egrep "^\s+\-(A|B|C)" for finding options in man pages 
 ```
+### 
 ## afternoon  
