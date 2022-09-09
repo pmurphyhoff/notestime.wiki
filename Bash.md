@@ -158,4 +158,5 @@ awk -F: '($3 > 3) {print $0}' $HOME/passwd | awk -F: '($NF == "/bin/bash") {prin
 > .himBH = flags, histexpand, monitor, hashall, braceexpand, interactive  
 > source = interactive  
 ### functions  
+> 
 ### variable substitution  
