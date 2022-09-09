@@ -95,7 +95,7 @@ man find | egrep "^\s+\-(A|B|C)" for finding options in man pages
 > awk '{print $0}' (all string data that matches)  
 > awk -options '(condition) {print}' File  
 > awk -F: '($3 == 0 ) {print $1}' /etc/passwd (print field 1 if field 3 = 0)  
-> awk '{print $NF}' (last field of every  line)  
+> awk '{print $NF}' (last field of every line)  
 > awk variables ($N, $F, -v OFS='')  
 > awk as grep, regex (awk -F: '/ubuntu|root/ {print $1,$3,$4,$NF}' /etc/passwd)  
 ### sorting  
@@ -159,6 +159,24 @@ awk -F: '($3 > 3) {print $0}' $HOME/passwd | awk -F: '($NF == "/bin/bash") {prin
 > number of arguments, script name, (i)th arg passed, all args, PID of last background process, exit status of last command, last argument given, PID of current shell, holds all arguments passed and makes it an array, current flags set in shell  
 > .himBH = flags, histexpand, monitor, hashall, braceexpand, interactive  
 > source = interactive  
+### CTF-d exercises  
+```
+find $HOME -iname "*.bin" -printf '%h\n' |sort -u  
+
+find /bin /sbin /usr/bin /usr/sbin -type f -executable |sort | head | md5sum $(tail -1)| awk '{print $1}'
+```
+### CTF-d answers  
+```
+#12 
+FILE=$1
+USER=$2
+ID=$3
+LINE=$(tail -1 $FILE)
+echo "$LINE" | awk -F: -v u=$USER -v i=$ID 'BEGIN{OFS=":"}{$1=u;$3=$4=i;$6="/home/"u;$NF="/bin/bash";print}' >> $FILE
+#13 find /bin /sbin /usr/bin /usr/sbin -type f -executable | sort | head | md5sum $(tail -1) | awk '{print $1}'
+#14 
+#15 
+```
 # Day 4  
 ## morning  
 ## afternoon  
