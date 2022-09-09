@@ -130,3 +130,20 @@ fi
 > sed -i '/^#/d' /etc/hosts.allow (remove all lines starting with #)  
 ### command substitution  
 > A=$(command) (nesting commands)  
+### CTF-d exercises  
+```
+egrep -o "([0-9]{1,3}\.){3}[0-9]{1,3}" StoryHiddenIPs | sort -n | uniq -c | sort -r 
+awk -F: '($3 > 3) {print $0}' $HOME/passwd | awk -F: '($NF == "/bin/bash") {print $1}' > $HOME/SED/names.txt
+```
+# Day 3  
+## morning  
+### CTF-d answers  
+```
+#6 egrep -o "([0-9]{1,3}\.){3}[0-9]{1,3}" StoryHiddenIPs | sort | uniq -c | sort -nr 
+#6A grep -P "^((25[0-5]|(2[0-4]|1\d|[1-9]|)\d)\.?\b){4}$" StoryHiddenIPs | sort|uniq -c|sort -nr
+#7 awk -F: '$3>3 && $NF =="/bin/bash" {print $1}' /etc/passwd
+#8 dmesg | egrep "CPU|BIOS" | egrep -iv "usable|reserved" | cut -d] -f2-
+#9 awk -F: '{print $1,$2}' /$HOME/PASS/shadow.txt
+#10 
+```
+## afternoon  
