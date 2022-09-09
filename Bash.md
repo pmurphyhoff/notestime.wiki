@@ -1,5 +1,5 @@
 # IP  
-> 
+> ssh -X student@10.50.27.45  
 # CTF-d  
 > http://10.50.41.18/challenges  
 # Bash Student Guide  
