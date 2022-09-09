@@ -1,3 +1,5 @@
+# CTF-d  
+> http://10.50.41.18/challenges  
 # Bash Student Guide  
 > https://cted.cybbh.io/tech-college/pns/public/pns/latest/guides/bash_sg.html  
 # Day 1  
