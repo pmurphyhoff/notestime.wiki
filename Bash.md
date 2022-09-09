@@ -159,6 +159,6 @@ awk -F: '($3 > 3) {print $0}' $HOME/passwd | awk -F: '($NF == "/bin/bash") {prin
 > number of arguments, script name, (i)th arg passed, all args, PID of last background process, exit status of last command, last argument given, PID of current shell, holds all arguments passed and makes it an array, current flags set in shell  
 > .himBH = flags, histexpand, monitor, hashall, braceexpand, interactive  
 > source = interactive  
-### functions  
-> 
-### variable substitution  
+# Day 4  
+## morning  
+## afternoon  
