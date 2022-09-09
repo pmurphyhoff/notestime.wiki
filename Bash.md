@@ -1,3 +1,5 @@
+# IP  
+> 
 # CTF-d  
 > http://10.50.41.18/challenges  
 # Bash Student Guide  
@@ -173,7 +175,7 @@ ID=$3
 LINE=$(tail -1 $FILE)
 echo "$LINE" | awk -F: -v u=$USER -v i=$ID 'BEGIN{OFS=":"}{$1=u;$3=$4=i;$6="/home/"u;$NF="/bin/bash";print}' >> $FILE
 #13 find /bin /sbin /usr/bin /usr/sbin -type f -executable | sort | head | md5sum $(tail -1) | awk '{print $1}'
-#14 
+#14 cat /etc/passwd | sort -t: +2n | head -10 | $(tail -1)
 #15 
 #16 
 #17 
