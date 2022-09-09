@@ -162,7 +162,6 @@ awk -F: '($3 > 3) {print $0}' $HOME/passwd | awk -F: '($NF == "/bin/bash") {prin
 ### CTF-d exercises  
 ```
 find $HOME -iname "*.bin" -printf '%h\n' |sort -u  
-
 find /bin /sbin /usr/bin /usr/sbin -type f -executable |sort | head | md5sum $(tail -1)| awk '{print $1}'
 ```
 ### CTF-d answers  
@@ -176,6 +175,11 @@ echo "$LINE" | awk -F: -v u=$USER -v i=$ID 'BEGIN{OFS=":"}{$1=u;$3=$4=i;$6="/hom
 #13 find /bin /sbin /usr/bin /usr/sbin -type f -executable | sort | head | md5sum $(tail -1) | awk '{print $1}'
 #14 
 #15 
+#16 
+#17 
+#18 
+#19 
+#20 
 ```
 # Day 4  
 ## morning  
