@@ -128,6 +128,8 @@ fi
 > sed '/stuff/G;/stuff/G' -i document.txt (adds two empty lines after regex)  
 > sed -i -e 's/ANCHOVIES/SAUSAGE/g' pizaster.htm (replace anchovies with sausage)  
 > sed -i '/^#/d' /etc/hosts.allow (remove all lines starting with #)  
+> -e 's//g' e for pattern, s starts and g is for global (all instances)  
+> sed "/^$/d" to delete white space  
 ### command substitution  
 > A=$(command) (nesting commands)  
 ### CTF-d exercises  
@@ -143,7 +145,17 @@ awk -F: '($3 > 3) {print $0}' $HOME/passwd | awk -F: '($NF == "/bin/bash") {prin
 #6A grep -P "^((25[0-5]|(2[0-4]|1\d|[1-9]|)\d)\.?\b){4}$" StoryHiddenIPs | sort|uniq -c|sort -nr
 #7 awk -F: '$3>3 && $NF =="/bin/bash" {print $1}' /etc/passwd
 #8 dmesg | egrep "CPU|BIOS" | egrep -iv "usable|reserved" | cut -d] -f2-
-#9 awk -F: '{print $1,$2}' /$HOME/PASS/shadow.txt
-#10 
+#9 awk -F: -v h=$HASH 'BEGIN{OFS=":"}{$2=h;print}' $HOME/PASS/shadow.txt  HASH=$(openssl passwd -1 -salt bad4u Password1234)
+#10 sed '/\/bin\/false/d;/\/bin\/sh/d' $HOME/passwd > $HOME/PASS/passwd.txt   
 ```
 ## afternoon  
+### variables  
+> parameter = entity that stores value, variable = named paremeter  
+> name=value, no spaces  
+### builtin variables  
+> $#, $0, $i, $*, $!, $_, $$, $@, $-  
+> number of arguments, script name, (i)th arg passed, all args, PID of last background process, exit status of last command, last argument given, PID of current shell, holds all arguments passed and makes it an array, current flags set in shell  
+> .himBH = flags, histexpand, monitor, hashall, braceexpand, interactive  
+> source = interactive  
+### functions  
+### variable substitution  
