@@ -196,7 +196,82 @@ echo "Unsuccessfully Hashed Directories: $SHADE"
 > break terminates the current loop, passes program control to following statement  
 > continue exits the current iteration, passes program control to the next iteration  
 ## afternoon  
-### CTF-d exercises  
+### CTF-d answers    
 ```
+#16 
+ls $HOME/SSH || mkdir $HOME/SSH
+if [[ -d $HOME/.ssh ]]; then
+cp $HOME/.ssh/* $HOME/SSH
+else
+echo "Run ssh-keygen"
+fi
+#17 
+dg=$(ip route | egrep -i "default" | awk '{print $3}')
+pth=$(which ping)
+png=$($pth -c 6 $dg)
+time=$(echo "$png" | egrep -i " 6 received")
+if [[ $time != "" ]]; then
+echo "successful"
+else
+echo "failure"
+fi
+#18 
+mkdir $HOME/ZIP
+touch $HOME/ZIP/file{1..3}
+echo "12345" | md5sum | cut -d' ' -f1 > $HOME/ZIP/file1
+echo "6789" | md5sum | cut -d' ' -f1 > $HOME/ZIP/file2
+echo "abcdef" | md5sum | cut -d' ' -f1 > $HOME/ZIP/file3
+zip -j $HOME/ZIP/file.zip $HOME/ZIP/file1 $HOME/ZIP/file2 $HOME/ZIP/file3
+tar -czf $HOME/ZIP/file.tar.gz -C $HOME/ZIP file.zip
+#19 
+#!/bin/bash
+creator () {
+users='LARRY CURLY MOE'
+for user in $users
+do
+cat $HOME/$user.txt > $HOME/etcpasswd
+uid=$(awk -F' ' '{print}' $HOME/etcpasswd) 
+echo $user:x:$uid:$uid:root:'$HOME/'$user:/bin/bash >> $HOME/passwd
+mkdir $HOME/$user
+done
+}
+creator
 
+#or
+
+function bozos () {
+for NAME in LARRY CURLY MOE 
+do
+FILE=$(cat $HOME/$NAME.txt)
+mkdir $HOME/$NAME    
+line=$(egrep /root $HOME/passwd) 
+echo $line | awk -F: -v f=$FILE -v n=$NAME '{OFS=":"}{$1=n;$3=$4=f;$6="$HOME/"n;$NF="/bin/bash"}{print}' >> $HOME/passwd
+done
+}   
+bozos
+#20 
+for i in $(find /etc -type f 2>/dev/null)
+do 
+oct="$(stat -c '%a' $i)"
+echo $oct >> all.txt
+done
+cat all.txt | while read -r LINE
+do 
+if [[ $LINE -ge 642 ]]; then
+echo $LINE >> high.txt
+else
+echo $LINE >> low.txt
+fi 
+done
+echo "Files w/ OCTAL Perm Values 642+:"
+echo "$(cat high.txt | sort | uniq -c | sort -r)"
+echo ""
+echo "Files w/ OCTAL Perm Values 0-640:"
+echo "$(cat low.txt | sort | uniq -c | sort -r)"
+rm *.txt
 ```
+# Day 5  
+## morning  
+### review  
+## afternoon  
+### Test  
