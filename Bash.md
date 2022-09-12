@@ -196,3 +196,7 @@ echo "Unsuccessfully Hashed Directories: $SHADE"
 > break terminates the current loop, passes program control to following statement  
 > continue exits the current iteration, passes program control to the next iteration  
 ## afternoon  
+### CTF-d exercises  
+```
+
+```
