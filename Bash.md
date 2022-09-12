@@ -166,8 +166,11 @@ awk -F: '($3 > 3) {print $0}' $HOME/passwd | awk -F: '($NF == "/bin/bash") {prin
 find $HOME -iname "*.bin" -printf '%h\n' |sort -u  
 find /bin /sbin /usr/bin /usr/sbin -type f -executable |sort | head | md5sum $(tail -1)| awk '{print $1}'
 ```
+# Day 4  
+## morning  
 ### CTF-d answers  
 ```
+#11 find $HOME -iname "*.bin" -printf '%h\n' | sort -u  
 #12 
 FILE=$1
 USER=$2
@@ -175,14 +178,21 @@ ID=$3
 LINE=$(tail -1 $FILE)
 echo "$LINE" | awk -F: -v u=$USER -v i=$ID 'BEGIN{OFS=":"}{$1=u;$3=$4=i;$6="/home/"u;$NF="/bin/bash";print}' >> $FILE
 #13 find /bin /sbin /usr/bin /usr/sbin -type f -executable | sort | head | md5sum $(tail -1) | awk '{print $1}'
-#14 cat /etc/passwd | sort -t: +2n | head -10 | $(tail -1)
+#14 cat /etc/passwd | sort -t: +3n | head | tail -1 | awk -F: '{print $(NF-1)}' | md5sum | cut -d' ' -f1
 #15 
-#16 
-#17 
-#18 
-#19 
-#20 
+find /var /bin /etc -maxdepth 3 ! -type p -exec md5sum {} \; 2>STDERR.del >STDOUT.del
+GUCCI=$(wc -l < STDOUT.del)
+echo "Successfully Hashed Files: $GUCCI"
+SHADE=$(grep -ci "directory" STDERR.del)
+echo "Unsuccessfully Hashed Directories: $SHADE"
 ```
-# Day 4  
-## morning  
+### for loops  
+> for item in [list], do [commands] done  
+> list = series of strings separated by spaces, range of numbers, output of a command, array  
+### while and until loops  
+> while performs set of commands unknown amount of times, as long as condition is true  
+> until executes set of commands as long as condition is false  
+### break and continue  
+> break terminates the current loop, passes program control to following statement  
+> continue exits the current iteration, passes program control to the next iteration  
 ## afternoon  
