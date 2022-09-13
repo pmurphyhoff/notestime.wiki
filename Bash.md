@@ -272,13 +272,55 @@ rm *.txt
 ```
 # Day 5  
 ## morning  
-### practice exam attempt  
-```
-
-```
 ### practice exam answers    
 ```
-
+#1  
+infile=$1
+outfile=$2
+sed 's/cat/dog/g; s/Navy/Army/g' $infile >> $outfile
+#i for case insensitive, e for expression 
+#2  
+awk -F: '{print $1}' /etc/passwd
+#3  
+filename=$1
+awk -F: '{print $1}' | sort -t: +2nr
+awk -F: '{print $1,$3}' $filename | sort -n | awk -F: '{print$1}' 
+#4  
+dirname=$1
+ls -A $dirname | wc -l || echo "Invalid directory"
+#5  
+dirdel=$1
+rm -r $dirdel
+#6  
+newfile=$1
+filedate=$2
+touch -t -m ${filedate}1730 $newfile
+#7  
+fname=$1
+cont=$(cat $fname)
+if [[ $cont -lt 10 ]];then
+echo "single digit"
+elif [[ $cont -lt 100 ]];then
+echo "double digit"
+elif [[ $cont -lt 1000]];then
+echo "triple digit"
+else
+echo "Error"
+fi
+#8  
+src=$1
+dst=$2
+match=$3
+egrep -v $match $src > $dst
+#9  
+procname=$1
+pkill $procname
+#10  
+dirpath=$1
+find $dirpath -type f -mtime -1 | sort 
+tar -czfv
+create,zip,file,verbose
+e-x-tract,d-irectory
 ```
 ## afternoon  
 ### Test  
