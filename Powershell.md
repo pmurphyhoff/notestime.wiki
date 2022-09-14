@@ -47,3 +47,100 @@
 > switch parameters = operate in boolean logic, on or off  
 > common parameters = used by almost every command  
 ## afternoon  
+### alias  
+> aliases are for that session only  
+> new-alias/set-alias  
+> new alias does not overwrite, will only create  
+> set-alias will overwrite or create  
+> get-alias  
+> everything is an object  
+> remove-item or get-alias del  
+> aliases are stored on the alias drive (alias:), found using get-psdrive  
+> remove-item alias:(name)  
+> add-content -value (whatever you want saved) -path $profile.allusersallhosts  
+### powershellisms  
+> start powershell.exe -noprofile -windowstyle hidden  
+> cmdlet = native to powershell, has to have a help file, written in C# for .net  
+> block of code written in powershell, called upon to do something  
+> workflows= interact and operate within execution  
+> application=non-native binary running  
+> command= anything you're running  
+> single quotes is literal, double is string  
+> ` is escape character  
+> get-variable/get-childitem variable:  
+> remove-item/remove-variable  
+### variables  
+> $args = array containing undeclared parameters/arguments passed to a function  
+> $input = array containing enurated input passed to a function  
+> $_/$PSItem = current object in the current pipeline  
+> $$ = last argument  
+> $true/$false = T/F  
+> $null = null  
+> string.length -eq 0  
+> [string]::IsNullOrEmpty()  
+> [string]::ISNullOrWhiteSpace()  
+> environmental variables, global, maintained by OS  
+> must manually be reloaded by powershell  
+> $env:(variable) for environmental variables  
+> dynamic variables  
+> .GetType().name  
+> [desired type](input)  
+> parentheses come first  
+> string, char, byte, float, int(32), long(64), array, single, double, datetime  
+```
+update-help -force -erroraction silentlycontinue
+get-process, start stop 
+get-service
+write-output
+get-alias, set, remove-item
+get-command
+read-host
+
+get-process
+get-process s*
+get-alias 
+get-netfirewallrule
+new-alias -name gh -value get-help
+
+$var1 = get-random -minimum 25 -maximum 50
+$var2 = get-random -minumum 1 -maximum 10
+$sum = $var1 + $var2
+$sub = $var1 - $var2
+$prod = $var1 * $var2
+$quo = $var1 / $var2
+$var1 "+" $var2 "=" $sum
+$var1 "-" $var2 "=" $sub
+$var1 "*" $var2 "=" $prod
+$var1 "/" $var2 "=" $quo
+
+$start = get-random -minimum -10 -maximum 0
+$stop = get-random -minimum 1 -maximum 20
+$arr = $start..$stop
+$revarr = [array]::Reverse($arr) 
+
+$employee1 = @{} 
+$employee2 = @{} 
+$employee2 = @{}
+$employee1["First"] = "Mary"
+$employee1["Last"] = "Hopper"
+$employee1["ID"] = "001"
+$employee1["Job"] = "Software Developer"
+$employee1["Job"] = "Software Lead"
+$employee1["Username"] = "mhopper001"
+$employee2["First"] = "John"
+$employee2["Last"] = "Williams"
+$employee2["ID"] = "002"
+$employee2["Job"] = "Web Developer"
+$employee2["Username"] = "jwilliams002"
+$employee3["First"] = "Alex"
+$employee3["Last"] = "Moran"
+$employee3["ID"] = "003"
+$employee3["Job"] = "Software Developer"
+$employee3["Username"] = "amoran003"
+$employee1["Status"] = "Management"
+$employee2["Status"] = "Intermediate"
+$employee3["Status"] = "Entry Level"
+```
+# Day 2  
+## morning  
+## afternoon  
