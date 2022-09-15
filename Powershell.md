@@ -108,15 +108,16 @@ $sum = $var1 + $var2
 $sub = $var1 - $var2
 $prod = $var1 * $var2
 $quo = $var1 / $var2
-$var1 "+" $var2 "=" $sum
-$var1 "-" $var2 "=" $sub
-$var1 "*" $var2 "=" $prod
-$var1 "/" $var2 "=" $quo
+write-host "$var1 + $var2 = $sum"
+write-host "$var1 - $var2 = $sub"
+write-host "$var1 * $var2 = $prod"
+write-host "$var1 / $var2 = $quo"
 
 $start = get-random -minimum -10 -maximum 0
 $stop = get-random -minimum 1 -maximum 20
 $arr = $start..$stop
-$revarr = [array]::Reverse($arr) 
+[array]::Reverse($arr) 
+$revarr = $arr[($arr.Length-1)..0] 
 
 $employee1 = @{} 
 $employee2 = @{} 
@@ -143,4 +144,60 @@ $employee3["Status"] = "Entry Level"
 ```
 # Day 2  
 ## morning  
+### lists/arrays  
+> lists are the output of something, arrays are lists  
+> $array = @() empty without spaces  
+> [array]$anotherarray="" empty with new line as first element  
+> $again = 1..5  
+> $strings = "something", 1, 'get-help'  
+> invoke-expression $strings[2]  
+> $strings += "" or $strings  
+> $strings | select -index  
+> $strings[0,6]  
+### nested arrays  
+> $nested = @, !, $array, #  
+> {@,!,{1,2,3},#}  
+> pads with nulls  
+### multi-dimensional  
+> $multi = tri, square, $nested, cir  
+> {tri, square, {@,!,{1,2,3},#}, cir}  
+### hash tables  
+> $hash = @ {}  
+> $viggieGaemz = @{"key"="value";}  
+> $GG = [ordered] @{key=value}  
+> $GG.Add(key,value)  
+> $GG.Add(key, @(value1, value2))  
+> $GG[key]=value  
+```
+$compsys = Get-WmiObject win32_computersystem | select Name
+$bios = Get-WmiObject win32_BIOS | select SMBIOSBIOSVersion 
+$os = Get-WmiObject win32_OperatingSystem | select version
+$logic = Get-WmiObject win32_logicaldisk | 
+$myObj = [PSCustomObject]@{
+}
+```
 ## afternoon  
+### pipeline  
+> everything is an object, pipeline sends objects thru, objects have properties and methods  
+> use format-table * to find all the displayable properties  
+> format-list * uses a list structure  
+> get-member shows properties and methods of a given object  
+> get-member -inputobject <cmd-let> for a specific object   
+> if you pipe into it, you are operating or looking at it based on the output  
+> get-command -verb format  
+### write-host vs write-output  
+> write-host sends output to the screen, not the pipeline  
+> write-output sends it to the pipeline, usable and sortable  
+### scriptblock  
+> powershell instructions to call upon  
+> set something to be evaluated every time it is called  
+> $myblock = {cmdlet| cmdlet}  
+> & before scriptblock  
+> 
+# Day 3  
+## morning  
+## afternoon  
+# Day 4  
+## morning  
+## afternoon  
+### test  
