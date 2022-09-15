@@ -3,7 +3,7 @@
 # Bash  
 ## GySgt Gerwing and SSgt Harris  
 # Powershell  
-## SSgt Bejarano and   
+## SSgt Bejarano and Sgt Woods  
 # OS  
 # Networking  
 # Security  
