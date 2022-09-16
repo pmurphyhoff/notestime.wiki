@@ -60,8 +60,7 @@
 > must manually be reloaded by powershell  
 > $env:(variable) for environmental variables  
 > dynamic variables  
-> .GetType().name  
-> [ desired type ](input)  
+> .GetType().name   
 > parentheses come first  
 > string, char, byte, float, int(32), long(64), array, single, double, datetime  
 # Day 2  
@@ -372,7 +371,7 @@ foreach($proc in $procs){
 > will accept white space or anything else, doesn't check  
 > while([string]::isnullorwhitespace()) {$param = read-host -prompt "enter something"})  
 > helpmessage=<message>  
-### activites  
+### activites   
 ```
 function get-ordinaldate {get-date -uformat %Y-%j}
 function get-squarenum ($n) {$n*$n}
@@ -399,7 +398,7 @@ $hash.add("weight","$weight1")
 $hash
 }
 ```
-### practice exams  
+### practice exam  
 ```
 
 ```
