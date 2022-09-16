@@ -140,6 +140,7 @@ $mycar.accelerate()
 $mycar.turn()
 $mycar.stop()
 $mycar.crash()
+```
 ### single comparison operators  
 > equals/not requires an exact match  
 > like works with wildcard  
