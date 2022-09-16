@@ -1,28 +1,5 @@
 # Day 1  
 ## morning  
-### DOS architecture  
-### Pre-Windows 7  
-> kernel to app to cli to ui  
-> updated to kernel to app to conhost (bat,vb,cmd, vis studio) to cli/ui  
-> used powershell to talk directly to the kernel
-> og powershell = C++ in blue, skips application and software layer  
-### Windows 7  
-> rewrote powershell in C#, did not need compilation  
-> reworked to kernel to check for system management automation dll  
-> checks from where it is called, powershell.exe, powershell.ise.exe, or cmd.exe  
-> conhost acts as interpreter, takes C#, .net, .ps1, .cmd, .vbs  
-> PS.exe, cmd.exe powershell, ps.ise.exe, binaries could go straight to kernel  
-### Windows Vista  
-> requirements were above standard specs  
-> kernel protected by fake kernel ring  
-### Windows 8  
-> added .net support ahead of system management automation, acts as kernel's buffer  
-> .net could skip the kernel  
-### Windows 10  
-> .net no longer got immediate kernel access, was actually checked  
-> could feed it raw C#, skip kernel and take every resource  
-> system.management.automation.dll is the actual shell for dll called for Powershell  
-> dll is unblockable because of backend automation  
 ### logon  
 > xfreerdp /u:student /v:10.50.31.160 /dynamic-resolution +glyph-cache +clipboard  
 ### execution policy  
