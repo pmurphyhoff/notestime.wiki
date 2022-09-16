@@ -61,7 +61,7 @@
 > $env:(variable) for environmental variables  
 > dynamic variables  
 > .GetType().name  
-> [desired type](input)  
+> "[desired type](input)"  
 > parentheses come first  
 > string, char, byte, float, int(32), long(64), array, single, double, datetime  
 # Day 2  
