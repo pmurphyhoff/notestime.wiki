@@ -391,11 +391,41 @@ foreach($proc in $procs){
 > function <name>{ param([switch] $switchparam) code }  
 > switch params off by default, doesn't accept value, operates off boolean  
 > <function name> -<name of switch param> turns it on  
-> param(parameter(mandatory=$true)$param) code here, requires a parameter (will prompt)  
+> param[parameter(mandatory=$true)$param] code here, requires a parameter (will prompt)  
 > will accept white space or anything else, doesn't check  
 > while([string]::isnullorwhitespace()) {$param = read-host -prompt "enter something"})  
 > helpmessage=<message>  
-### 
+### activites  
+```
+function get-ordinaldate {get-date -uformat %Y-%j}
+function get-squarenum ($n) {$n*$n}
+function get-product ($1,$2,$3) {$1*$2*$3}
+function tri ($a, $b) { 
+$c= ($a*$a) + ($b*$b) 
+write-host $c
+}
+function tri2 ($a,$b) {
+$diff = 180 - ($a +$b)
+write-host $diff}
+function info {
+param(
+[Parameter(mandatory=$true)]$first,
+[Parameter(mandatory=$true)]$last,
+[Parameter(mandatory=$true)]$age,
+[Parameter(mandatory=$true)]$weight)
+$hash = [ordered]@{}
+$hash.add("first","$first")
+$hash.add("last","$last")
+$hash.add("age","$age")
+$weight1 = ($weight / 2.2)
+$hash.add("weight","$weight1")
+$hash
+}
+```
+### practice exams  
+```
+
+```
 # Day 4  
 ## morning  
 ## afternoon  
