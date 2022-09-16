@@ -10,7 +10,7 @@
 > get-command *firewall*  -verb -noun (for specification)  
 > get-help about_*
 ### get-service  
-> - = parameter  
+> "-" = parameter  
 > <> = argument  
 > [] = accepts multiple values  
 > parameter sets for commands  
