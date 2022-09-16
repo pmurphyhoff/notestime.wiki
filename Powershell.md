@@ -87,6 +87,122 @@
 > [desired type](input)  
 > parentheses come first  
 > string, char, byte, float, int(32), long(64), array, single, double, datetime  
+# Day 2  
+## morning  
+### lists/arrays  
+> lists are the output of something, arrays are lists  
+> $array = @() empty without spaces  
+> [array]$anotherarray="" empty with new line as first element  
+> $again = 1..5  
+> $strings = "something", 1, 'get-help'  
+> invoke-expression $strings[2]  
+> $strings += "" or $strings  
+> $strings | select -index  
+> $strings[0,6]  
+### nested arrays  
+> $nested = @, !, $array, #  
+> {@,!,{1,2,3},#}  
+> pads with nulls  
+### multi-dimensional  
+> $multi = tri, square, $nested, cir  
+> {tri, square, {@,!,{1,2,3},#}, cir}  
+### hash tables  
+> $hash = @ {}  
+> $viggieGaemz = @{"key"="value";}  
+> $GG = [ordered] @{key=value}  
+> $GG.Add(key,value)  
+> $GG.Add(key, @(value1, value2))  
+> $GG[key]=value  
+## afternoon  
+### pipeline  
+> everything is an object, pipeline sends objects thru, objects have properties and methods  
+> use format-table * to find all the displayable properties  
+> format-list * uses a list structure  
+> get-member shows properties and methods of a given object  
+> get-member -inputobject <cmd-let> for a specific object   
+> if you pipe into it, you are operating or looking at it based on the output  
+> get-command -verb format  
+### write-host vs write-output  
+> write-host sends output to the screen, not the pipeline  
+> write-output sends it to the pipeline, usable and sortable  
+### scriptblock  
+> powershell instructions to call upon  
+> set something to be evaluated every time it is called  
+> $myblock = {cmdlet| cmdlet}  
+> & before scriptblock  
+> get-service | sort-object -property status  
+> cmdlet | sort-object -property (property to filter on)  
+> cmdlet | group-object -property (filter with count)  
+> cmdlet | group-object (-property is default) (property to filter by) | format-table -groupby (property to sort by)  
+> get-variable | sort-object name | format-table name, description -autosize -wrap  
+> get-service | where-object {$_.status -eq "running"}  
+> where-object {$_.name -eq "(process to find)"} | select-object -property (property to check)  
+> -expandproperty to take away the headers  
+> first and last = head and tail  
+> for each object, iterate through an array that was passed  
+> $array | foreach-object {$sum += $_; $sum} then $sum  
+> get-service | select-object -first 10 | foreach-object {"the service {0} is '{1}':{2}" -f $_.name $_.displayname $_.status}  
+> get-unique (must be sorted prior)  
+> measure-object length -average -maximum -minimum -sum  
+> compare-object $before $after -property length, name  
+### objects  
+```
+$mycar = New-Object object  
+add-member -membertype noteproperty -name color -value "matte black" -inputobject $mycar  
+add-member -membertype noteproperty -inputobject $mycar -name make -value bugatti  
+add-member -inputobject $mycar noteproperty model "chiron"
+$mycar | add-member noteproperty cab "two door coupe"
+$mycar | add-member noteproperty speed "fast af boi"
+add-member scriptmethod -inputobject $mycar -name speeding -value {"always"}
+$mycar | add-member scriptmethod accelerate {"to the top"}
+$mycar | add-member scriptmethod turn {"can't"}
+$mycar | add-member scriptmethod stop {"to smell the coffee"}
+$mycar | add-member scriptmethod crash {"break the bank"}
+$mycar
+$mycar.speeding()
+$mycar.accelerate()
+$mycar.turn()
+$mycar.stop()
+$mycar.crash()
+### single comparison operators  
+> equals/not requires an exact match  
+> like works with wildcard  
+> single vs single = true or false  
+> single vs multiple will return what matches  
+> eq,ne,gt,lt,ge,le  
+> -like, -notlike,*=anything,?=any one character, [a-z], [abc]  
+> -match $pattern (regex), returns true or false  
+> $matches stores the matches to the pattern, can be referenced  
+> -contains, -in, true or false  
+### multiple comparision operators  
+> $num = 5  
+> (($num -gt 1) -and ($num -lt 10))  
+> -and -or  
+### branching statements  
+```
+$x = (get-random -minimum 0 -maximum 10)
+if ($x -eq 10){
+"high roller"
+}
+elseif ($x -eq 9){
+"almost there"
+}
+```
+### switch statement  
+> hits everything  
+> initiate switch  
+> executes on any match  
+```
+$val ="meg"
+switch($val) {
+peter {"father"}
+lois {"mother"}
+stewie {"youngest"}
+chris {"oldest"}
+default {"shup up $val"}
+}
+```
+### activities  
 ```
 update-help -force -erroraction silentlycontinue
 get-process, start stop 
@@ -141,63 +257,146 @@ $employee3["Username"] = "amoran003"
 $employee1["Status"] = "Management"
 $employee2["Status"] = "Intermediate"
 $employee3["Status"] = "Entry Level"
+
+get-process | where-object{$_.starttime} | measure-object starttime -minimum -maximum | select-object name, minimum, maximum 
+get-process | sort-object starttime | select-object -first 1 -last 1 starttime 
+Get-Process | Select-Object starttime -first 1 -last 1 | sort-object starttime  
+get-date | select-object dayofweek 
+(get-date).dayofweek
+get-date -uformat %A 
+get-hotfix | sort-object installedon | select-object installedon, hotfixid
+get-hotfix | sort-object description | select-object description, installedon, hotfixid
+
+$compsys = Get-WmiObject win32_computersystem | select-object -expandproperty Name
+$bios = Get-WmiObject win32_BIOS | select-object -expandproperty SMBIOSBIOSVersion 
+$os = Get-WmiObject win32_OperatingSystem | select-object -expandproperty version
+$logic = Get-WmiObject win32_logicaldisk | select-object -expandproperty classpath
+$man = get-wmiobject win32_computersystem | select-object -expandproperty manufacturer 
+$computer = [PSCustomObject]@{
+ComputerName = $compsys
+OperatingSystem = $os
+Version = $bios
+Manufacturer = $man
+Disks = $logic
+}
+$computer
+$compsys = Get-WmiObject win32_computersystem | select-object -expandproperty Name
+$bios = Get-WmiObject win32_BIOS | select-object -expandproperty SMBIOSBIOSVersion 
+$os = Get-WmiObject win32_OperatingSystem | select-object -expandproperty version
+$logic = Get-WmiObject win32_logicaldisk | select-object -expandproperty classpath
+$man = get-wmiobject win32_computersystem | select-object -expandproperty manufacturer 
+$computer = New-Object object
+$computer | Add-Member noteproperty computername $compsys
+$computer | Add-Member noteproperty operatingsystem $os
+$computer | Add-Member noteproperty version $bios
+$computer | Add-Member noteproperty manufacturer $man
+$computer | Add-Member noteproperty disks $logic
+$computer
+
+$compinfo = get-wmiobject win32_computersystem
+$osinfo = get-wmiobject win32_operatingsystem
+$biosinfo = get-wmiobject win32_bios
+$diskinfo = get-wmiobject win32_logicaldisk
+$myobject = new-object -typename psobject 
+$myobject | add-member noteproperty computername $compinfo.name
+$myobject | add-member noteproperty opertatingsystem $osinfo.caption
+$myobject | add-member noteproperty version $osinfo.version
+$myobject | add-member noteproperty manufacturer $biosinfo.manufacturer
+$myobject | add-member noteproperty disks $diskinfo.__path
+$myobject
+
+$line1 = "Do you have model number: MT5437 for john.doe@sharklasers.com?" 
+$line2 = "What model number for john.doe@sharklasers.com?"
+$matcher = '((\w{2})\d{2,5})'
+
+if ($line1 -match $matcher){
+write-host "Found a model number:"$Matches[0]
+}
+else {
+write-host "Model number not found"
+}
+switch($matcher) {
+{$line1 -match $matcher | out-null
+$model = $matches[0]
+"line1 has the model number of $model"}
+{$line2 -match $_} {
+line2 -match $matcher |out-null
+$model = $matches[0]
+"line2 has the model number $model"}
+{$line1 -notmatch $_} {
+"no model number in line1"}
+{$line2 -notmatch $_} {
+"no model number in line2"}
+}
 ```
-# Day 2  
+# Day 3  
 ## morning  
-### lists/arrays  
-> lists are the output of something, arrays are lists  
-> $array = @() empty without spaces  
-> [array]$anotherarray="" empty with new line as first element  
-> $again = 1..5  
-> $strings = "something", 1, 'get-help'  
-> invoke-expression $strings[2]  
-> $strings += "" or $strings  
-> $strings | select -index  
-> $strings[0,6]  
-### nested arrays  
-> $nested = @, !, $array, #  
-> {@,!,{1,2,3},#}  
-> pads with nulls  
-### multi-dimensional  
-> $multi = tri, square, $nested, cir  
-> {tri, square, {@,!,{1,2,3},#}, cir}  
-### hash tables  
-> $hash = @ {}  
-> $viggieGaemz = @{"key"="value";}  
-> $GG = [ordered] @{key=value}  
-> $GG.Add(key,value)  
-> $GG.Add(key, @(value1, value2))  
-> $GG[key]=value  
+### loops  
+for (initialization;condition;increment) {code block}  
+foreach (variable){do code block}  
+foreach-object gives real time vs foreach has to complete  
+while and do while  
+until and do until  
 ```
-$compsys = Get-WmiObject win32_computersystem | select Name
-$bios = Get-WmiObject win32_BIOS | select SMBIOSBIOSVersion 
-$os = Get-WmiObject win32_OperatingSystem | select version
-$logic = Get-WmiObject win32_logicaldisk | 
-$myObj = [PSCustomObject]@{
+1..5|Foreach-object {$_ *2}
+$num1 = get-random -minimum 0 -maximum 100
+$num2 = get-random -minimum 0 -maximum 100
+$num3 = get-random -minimum 10 -maximum 200
+do { code } while(condition)
+while (condition) {do code}
+do {code} until()
+until (condition) {do code}
+```
+### content  
+> add-content, -path, -value -nonewline  
+> get-content  -path 
+### activities  
+```
+$procs = "notepad", "msedge", "mspaint"
+$procs | foreach-object {start-process $_}
+get-process
+$procs | foreach-object {stop-process -processname $_}
+
+$procs = "notepad", "msedge", "mspaint"
+$file = "$pwd\procs.txt"
+foreach($proc in $procs){
+get-process | where-object{$_.name -like $proc} | foreach-object{add-content $file $_.id}}
+get-content .\procs.txt | foreach-object{stop-process -id $_} 2>$null
+
+$procs = "notepad", "msedge", "mspaint"
+$procs | foreach-object {start-process $_}
+foreach($proc in $procs){
+get-process | where-object{$_.name -like $proc} | format-table -property id,name,starttime,totalprocessortime,virtualmemorysize,workingset64 
+}
+sleep 5
+foreach($proc in $procs){
+(get-process $proc).kill()
 }
 ```
 ## afternoon  
-### pipeline  
-> everything is an object, pipeline sends objects thru, objects have properties and methods  
-> use format-table * to find all the displayable properties  
-> format-list * uses a list structure  
-> get-member shows properties and methods of a given object  
-> get-member -inputobject <cmd-let> for a specific object   
-> if you pipe into it, you are operating or looking at it based on the output  
-> get-command -verb format  
-### write-host vs write-output  
-> write-host sends output to the screen, not the pipeline  
-> write-output sends it to the pipeline, usable and sortable  
-### scriptblock  
-> powershell instructions to call upon  
-> set something to be evaluated every time it is called  
-> $myblock = {cmdlet| cmdlet}  
-> & before scriptblock  
-> 
-# Day 3  
-## morning  
-## afternoon  
+### functions  
+> powershell sends everything through out-default  
+> when calling a function, it creates a sub pipeline, runs all code and parameters, plugs it to out-default and returns to pipeline  
+> $input and $args(undeclared, no parameter)  
+> function <name> {all code}  
+> call by name  
+> get-childitem function:*  
+> get-content function:<name>  
+> function <name> ($<parameter name>) {code block}  
+> if you don't reference the parameter by name, it will default place them in order  
+> <function name> -<parameter name> <value>  
+> function <name> ($parameter1,$parameter2) {code}  
+> return -1 for errors/false  
+> function <name> { param($parameter1='<default value>',$parameter2='<default value>')}  
+> function <name>{ param([switch] $switchparam) code }  
+> switch params off by default, doesn't accept value, operates off boolean  
+> <function name> -<name of switch param> turns it on  
+> param(parameter(mandatory=$true)$param) code here, requires a parameter (will prompt)  
+> will accept white space or anything else, doesn't check  
+> while([string]::isnullorwhitespace()) {$param = read-host -prompt "enter something"})  
+> helpmessage=<message>  
+### 
 # Day 4  
 ## morning  
 ## afternoon  
-### test  
+## test  
