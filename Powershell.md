@@ -399,11 +399,114 @@ $hash.add("weight","$weight1")
 $hash
 }
 ```
-### practice exam  
-```
-
-```
 # Day 4  
 ## morning  
+### practice answers  
+```
+function q1($var1,$var2,$var3,$var4) {
+        $sum = ($var1*$var2*$var3*$var4)
+        return $sum
+#or
+    return $var1*$var2*$var3*$var4
+}
+function q2($arr,$rows,$cols,$key) {
+       foreach($whatever in $arr) {
+            if($whatever[0] -eq $key) {
+                return $whatever[9]
+                }
+            }
+            return -1
+#or
+    $x = 0
+    foreach($i in $arr)
+        {
+          if($arr[$x][0] -eq $key){
+          return $arr[$x][9]
+        }
+        $x = $x + 1
+    }
+    return -1
+}
+function q3 {
+        $num = 0
+        $high = 0
+        while ($num -ne -1){
+            [int]$num = Read-Host -Prompt "put in a positive number"
+            if ($num -gt $high){
+                $high = $num
+            }
+        }
+        return $high
+#or
+    $ints = @()
+    do {
+        [int]$read = Read-Host -Prompt "put in a positive number"
+        if ( $read -ne -1 ) {
+            $ints += $read
+        }
+    } Until ( $read -eq -1 )
+    return ($ints | Measure-Object -Maximum).Maximum
+  
+}
+function q4($filename,$whichline) {
+        $content = Get-Content -Path $filename
+        return $content[$whichline]
+#or
+        return (Get-Content -Path $filename)[$whichline]
+#or
+        Get-Content -Path $filename | Select -Index $whichline
+#or
+    foreach ($line in $filename) {
+        return (Get-Content -Path $filename -TotalCount 50)[$whichline]
+        }
+}
+function q5($path) {
+    Get-ChildItem -path $path | Sort-Object -Property Name
+}
+function q6 {
+    $sum = 0 
+        foreach ( $element in $input) {
+             $sum += $element    
+        }
+        return $sum
+}
+function q7 {
+     Get-Command -Noun process
+}
+function q8($adjective) {
+     return "Powershell is $adjective"
+}
+function q9($addr) {
+        if ($addr -match "(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)") {
+            return $true
+            }
+        else {
+            return $false
+#or
+    if ($addr -as [IPAddress]) {
+        return $true
+    }
+    else {
+        return $false
+    }
+#or
+    return $addr -as [IPAddress] -as [Bool]
+ 
+}
+function q10 ($filepath,$lasthash) {
+        $hashes = get-filehash $filepath | select-object -ExpandProperty Hash
+        if ($hashes -ne $lasthash) {
+            return $true
+        }
+        else {
+            $false
+        }
+#or
+        $newhashes = get-filehash $filepath
+        return $newhashes.Hash -ne $lasthash
+#or
+    return (get-filehash $filepath).Hash -ne $lasthash
+}
+```
 ## afternoon  
-## test  
+### test  
