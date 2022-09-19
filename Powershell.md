@@ -508,5 +508,15 @@ function q10 ($filepath,$lasthash) {
     return (get-filehash $filepath).Hash -ne $lasthash
 }
 ```
+### join strings  
+> $strings = @("something", "goes", "here")  
+> $strings -join('whatever you want')  
+### process block  
+> everything is in the pipeline  
+> begin, process, end  
+> begin runs before everything else  
+> process takes everything passed, enumerated and thrown into pipeline of function  
+> end is after everything, post-processing code block, delete and cleanup  
+
 ## afternoon  
 ### test  
