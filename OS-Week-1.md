@@ -7,9 +7,9 @@
 ### CTF-d  
 > do not copy question or flag directly  
 ### logins  
-> Windows Op station xfreerdp /u:student /v:10.50.31.160 /dynamic-resolution +glyph-cache +clipboard   
-> Linux Op Station ssh -X root@10.50.27.45  
-> 
+> Old Windows Op station xfreerdp /u:student /v:10.50.31.160 /dynamic-resolution +glyph-cache +clipboard   
+> Old Linux Op Station ssh -X root@10.50.27.45  
+> ssh -X 10.
 > 
 ### powershell again  
 > CIM classes, pull directly from the kernel, nothing can be hidden  
