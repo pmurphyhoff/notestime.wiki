@@ -76,4 +76,7 @@
 > registry::hkey_users\*\  
 > get-childitem | foreach-object {get-item $_.fullname -stream * | where {$_.stream -ne ':$data'} }  
 ## afternoon  
-### 
+### CTFs  
+# Day 3  
+## morning  
+## afternoon  
