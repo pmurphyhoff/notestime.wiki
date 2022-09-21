@@ -43,4 +43,37 @@
 ## afternoon  
 # Day 2  
 ## morning  
+### windows registry  
+> subfile system, can hide start up processes in there  
+> regquery hklm\software\microsoft\windows\currentversion\run  
+> run on boot  
+> regedit  
+> copy calc.exe $home\desktop\calc.fuk  
+> new-item -path hklm:\software\classes -name .fuk  
+> new-itemproperty -path -name "(Default)" -propertytype string  
+> -value "exefile"  
+> -name "content type" -value "application\x-msdownload"  
+> get-item, get-childitem, get-itempropert  
+> reg.exe query 'hklm\software\classes'  
+> get-psdrive  
+> get-item registry::hkeyuesers  
+> new-psdrive -name -psprovider -root  
+> (get-mppreference).disablerealtimemonitoring  
+> new-item hklm\windows nt\currentversion\image file execution objects  
+> new-itemproperty hklm\windows nt\currentversion\^ -name "debugger" -type string -value "powershell"  
+### alternate data streams  
+> NTFS for compatibility for other systems  
+> only mainstream is visible, ADS is hidden  
+> doesn't change hash, can be seen by anti-virus  
+> cannot be disabled  
+> $data looked at first  
+> windows explorer only looks at default $data stream, not ADS  
+> add-content -passthru <file> -value <what it do> -stream <name> 
+> get-content and get-filehash to check  
+> get-content -stream to check your own  
+> new-itemproperty -path -name -propertytype -value  
+> feed location of powershell, -windowstyle hidden, -noprofile, -command, -force, -erroraction silentlycontinue  
+> registry::hkey_users\*\  
+> get-childitem | foreach-object {get-item $_.fullname -stream * | where {$_.stream -ne ':$data'} }  
 ## afternoon  
+### 
