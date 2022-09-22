@@ -79,4 +79,29 @@
 ### CTFs  
 # Day 3  
 ## morning  
+### host enumeration  
+> hostname, uname -a  
+> whoami  
+> w, who  
+> ip a, ifconfig  
+> ip n, arp  
+> ip r, route  
+> ss -ntlp, netstat, ps -elf, top  
+> nft list tables, iptables -L  
+> sudo -l  
+> id   
+> ls -lisa  
+> cat /etc/os-release  
+> sudo !!  
+> man -k  
+> whereis  
+### linux filesystem  
+> /bin, /sbin, /etc, /sys, /var, /home, /proc, /dev, /usr, /boot, /lib, /mnt, /media, /tmp ,/lib64, /run, /root, /opt, /srv  
+## afternoon  
+### permissions  
+> suid, sgid, sticky bit  
+> user, group, others  
+> 421 octal format  
+# Day 4  
+## morning  
 ## afternoon  
