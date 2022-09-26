@@ -104,4 +104,26 @@
 > 421 octal format  
 # Day 4  
 ## morning  
+### windows boot  
+> rootkits run in kernel mode, firmware, driver, bootkits  
+> BIOS, POST, MBR is read, active partition is found, PBR is loaded, loads bootmgr  
+> bootmgr loads BCD, loads OS, winload.exe or winresume.exe, loads kernel ntoskrnl.exe  
+> UEFI, POST, GPT is read, loads bootmgrfw.efi, loads bcd, loads OS,   
+> winload.efi or winresume.efi, loads kernel ntoskrnl.exe  
+> fast boot uses winresume  
+> hibernation uses hiberfile.sys  
+### BIOS  
+> POST, MBR, Volume boot sector, bootloader (bootmgr.exe), BCD, OS (winload.exe, winresume.exe), kernel (ntoskrnl.exe)  
+### UEFI  
+> POST, GUID Partition Table, boot manager (bootmgrfw.efi), BCD, OS (winload.efi, winresume.efi), kernel (ntoskrnl.exe)  
+### windows 10 logon  
+> system, smss.exe, splits into session 0 and 1  
+> session 0, csrss.exe, winnit.exe, lsass.exe, svhost.exe, services.exe  
+> session 1, csrss.exe, winlogon.exe, logonui.exe, userinit.exe, explorer.exe  
+### bcdedit  
+> bcdedit.exe, bcdedit /export (/import) C:\SAVEDBCD  
+> edit the current bootloader  
+> bcdedit /deletevalue safebootalterateshell  
+> msconfig  
+> turn off safeboot  
 ## afternoon  
