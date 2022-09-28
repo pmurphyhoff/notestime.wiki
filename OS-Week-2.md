@@ -104,6 +104,11 @@
 > schtasks /query /tn "\<name>" /v /fo list | more  
 > get-scheduledtask -taskpath \  
 > get-wmiobject win32_process | where {$_.name -like "*calc*"} | select name,processid,parentprocessid,commandline | fl  
+### registry for autorun  
+> HKLM\Software\Microsoft\Windows\CurrentVerstion\Run (autorun on local machine)  
+> HKLM\System\CurrentControlSet\Services (services on local machine)  
+> HKCU\Software\Microsoft\Windows\CurrentVerstion\Run (current user)  
+> HKU\<sid>\Software\Microsoft\Windows\CurrentVerstion\Run (for specific SID)  
 ### sysinternals  
 > procmon = monitoring tool that shows real-time file system, registry, and process/thread activity (enable boot logging)  
 > autoruns = shows apps started at boot, and registry and file system locations for auto-start configs  
@@ -114,8 +119,19 @@
 > pslist = commandline tool for process info  
 > psinfo = gathers info about local or remote system including installation, kernel, org and owner, cpu info  
 > handle = displays open file references, can terminate a handle  
+> psexec = runs powershell commands across machines  
 ### user account control  
-> 
+> limits privileges of user run apps to prevent modification of system files and resources  
+> interactive acknowledgement is needed from the user  
+> HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System  
+> color coded = red blocked, blue and gold administrative, blue trusted and signed, yellow not trusted  
+> binaries have manifests telling them how to launch  
+> asInvoker (inherited privs), requireAdmin (msut be an Admin), highestAvailable (takes highest perms)  
+> check for auto-elevate = ./strings C:\Windows\System32\*.exe -accepteula | select-string -SimpleMatch "autoelevate"  
+> check for dig sig = ./sigcheck -m C:\Windows\System32\slui.exe -accepteula | Select-String -SimpleMatch "level"  
+> C:\windows\system32 is trusted  
+> User Interface Privilege Isolation = processes have priv level, send messages to lower levels only  
+> bypassed by signed and trusted apps with UIaccess setting  
 # Day 2  
 ## morning  
 ## afternoon  
