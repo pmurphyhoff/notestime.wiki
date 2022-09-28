@@ -71,3 +71,51 @@
 > user = ~/.bashrc  
 > system = /etc/bash/bashrc  
 ## afternoon  
+### CTF-ds  
+# Day 2  
+## morning  
+### Windows Process Validity  
+> process = running execution of code, interactive  
+> managed by OS and kernel  
+> service = code that runs in background, non-interactive  
+> hidden processes or services = get-process SMSS,CSRSS,LSASS | sort id  
+> boot process descriptions = get-process | select name,id,description | sort id  
+> get-ciminstance win32_process or service| select name,processid,pathname  
+> get-process | select name,id,path  
+> system processes and services should run from C:\Windows\system32  
+> look at default arguments for applications  
+> 5-1000 PIDs are for system level, not user space  
+> PID 0 is kernel  
+> PID 4 is system  
+> system with a pipe, process injection = not good  
+> handle = request to obtain resources outside of process  
+> Process Priority = get-process | select name,priorityclass   
+> get-ciminstance win32_process | select name,parentprocessid,processid,sessionid,commandline | ft -wrap/autosize | out-file -Width 4096 -filepath ..\wmi_process.txt  
+> tasklist /m | more  
+> /fi "IMAGENAME eq powershell.exe" to find a specific process's dlls  
+## afternoon  
+### querying services  
+> sc query(ex for extended) state=all / sc.exe  
+> sc showsid  
+> get-service | select displayname,servicename  
+> get-ciminstance win32_loadordergroupservicemembers  
+### scheduled tasks  
+> check scheduled tasks = get-scheduledtask | select * | select -first 5  
+> schtasks /query /tn "\<name>" /v /fo list | more  
+> get-scheduledtask -taskpath \  
+> get-wmiobject win32_process | where {$_.name -like "*calc*"} | select name,processid,parentprocessid,commandline | fl  
+### sysinternals  
+> procmon = monitoring tool that shows real-time file system, registry, and process/thread activity (enable boot logging)  
+> autoruns = shows apps started at boot, and registry and file system locations for auto-start configs  
+> procexp = task manager and system monitor to see processes, kill them, and cpu activity  
+> tcpview = detailed listings of tcp and udp endpoiints, locally and remotely, state of connections  
+> psloggedon = currently logged on users  
+> logonsessions = shows how users logged on and what they are running  
+> pslist = commandline tool for process info  
+> psinfo = gathers info about local or remote system including installation, kernel, org and owner, cpu info  
+> handle = displays open file references, can terminate a handle  
+### user account control  
+> 
+# Day 2  
+## morning  
+## afternoon  
