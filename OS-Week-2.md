@@ -134,4 +134,5 @@
 > bypassed by signed and trusted apps with UIaccess setting  
 # Day 2  
 ## morning  
+### RDP mstsc /v:IP
 ## afternoon  
