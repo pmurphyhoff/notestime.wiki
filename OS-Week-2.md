@@ -134,5 +134,40 @@
 > bypassed by signed and trusted apps with UIaccess setting  
 # Day 2  
 ## morning  
-### RDP mstsc /v:IP
+### linux process validity  
+> for sysv, startup creates [kthreadd] and /sbin/init  
+> processes are forked from these  
+> kernel processes have PPID of 2, forked from kthreadd  
+> user processes have PPID of 1, forked from sbin/init  
+> kernel space = processes have unrestricted access to the processor and main memory  
+> user space = subset of memory, safe CPU mode, only things user can access  
+> ps -Nlf --ppid#  --context -B/A #  
+> htop,btop  
+> Load Average = 1m,5m,15m, for each CPU 0.00 - 1.00 for percentage  
+> euid = access rights to a process  
+> ruid = who initiated the process, who can kill and send signals  
+> system call = interaction between kernel and process  
+> fork() = creates an child process underneath  
+> exec() = starts whatever is in (), replacing the existing process  
+> orphan = parent died, adopted by sbin/init, PPID of 1  
+> daemons are orphans, disown -a && exit #  
+> zombie = completed, still has an entry in (finite) process table, waiting on parent  
+> fork bomb = DOS to replicate itself  
+> remedy for fork bomb, ulimit -u 30 (max of 30 processes per user)  
+> daemons are backgrounded, manage/monitors a service  
+> useful for persistence, runs through whole uptime  
+> ps --ppid 1 -lf  
+> jobs = list of background jobs  
+> fg/bg fore/back ground  
+> ctrl-z/ kill -19 = stop/suspend  
+> cron /etc/crontab and /etc/cron.d  
+> system cron = run as root, system-wide maintenance. /etc/crontab  
+> user cron = crontab to create jobs, /var/spool/cron/crontab  
+> crontab -u <name> <file> set equal to file  
+> crontab -l -u <user> display user contents  
+> crontab -r -u <user> remove contents  
+> crontab -e -u <user> edit contents  
+> lsof -u <username> -c <process> -p PID#  
+> ls -l /proc/#PID  
 ## afternoon  
+### CTF-ds  
