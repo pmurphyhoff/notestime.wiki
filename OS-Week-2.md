@@ -2,7 +2,7 @@
 ## morning  
 ### linux boot  
 > Bitches Might Get Killed in Russia  
-> > BIOS, MBR, GRUB, Kernel, INIT, RunLevel  
+> BIOS, MBR, GRUB, Kernel, INIT, RunLevel  
 > BIOS, POST, boot firmware, loads and runs bootloader  
 > MBR, GRUB, boot loader located in MBR, finds the kernel, loads into RAM, starts it  
 > Kernel, initializes devices and drivers, mounts filesystem, starts init  
