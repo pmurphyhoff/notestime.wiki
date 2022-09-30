@@ -175,17 +175,17 @@
 ## morning  
 ### windows logging and auditing  
 > artifact is anything left behind after code execution  
-> > to get a SID, get-ciminstance win32_useraccount | select name,sid  
-> > wmic useraccount get name,sid  
+>> to get a SID, get-ciminstance win32_useraccount | select name,sid  
+>> wmic useraccount get name,sid  
 > Userassisst = registry key that tracks GUI-based programs  
-> > Get-ItemProperty 'REGISTRY::HKEY_USERS\*\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\UserAssist\{CEBFF5CD-ACE2-4F4F-9178-9926F41749EA}\Count'  
-> > get-itemproperty 'REGISTRY::HKEY_USERS\*\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\UserAssist\{F4E57C4B-2036-45F0-A9AB-443BCFE33D9F}\Count'  
+>> Get-ItemProperty 'REGISTRY::HKEY_USERS\*\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\UserAssist\{CEBFF5CD-ACE2-4F4F-9178-9926F41749EA}\Count'  
+>> get-itemproperty 'REGISTRY::HKEY_USERS\*\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\UserAssist\{F4E57C4B-2036-45F0-A9AB-443BCFE33D9F}\Count'  
 > Background Activity Manager(BAM) = controls activity of background applications  
-> > get-item property 'HKLM:\SYSTEM\CurrentControlSet\Services\bam\(state)\UserSettings\*'  
+>> get-item property 'HKLM:\SYSTEM\CurrentControlSet\Services\bam\(state)\UserSettings\*'  
 > recycle bin = useful for forensics  
-> > gci 'C:\$RECYCLE.BIN' -Recurse -Verbose -Force | select *  
+>> gci 'C:\$RECYCLE.BIN' -Recurse -Verbose -Force | select *  
 > prefetch = files created when run from somewhere for the first time  
-> > gci -Path 'C:\Windows\Prefetch' -ErrorAction Continue | select * | select -first 5  
+>> gci -Path 'C:\Windows\Prefetch' -ErrorAction Continue | select * | select -first 5  
 > jump lists = taskbar that allows users to jump to recently accessed items  
 > > gci -Recurse C:\Users\*\AppData\Roaming\Microsoft\Windows\Recent -ErrorAction Continue | select FullName, LastAccessTime  
 > recent files = last files and folders opened  
