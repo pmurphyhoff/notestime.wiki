@@ -171,3 +171,29 @@
 > ls -l /proc/#PID  
 ## afternoon  
 ### CTF-ds  
+# Day 3  
+## morning  
+### windows logging and auditing  
+> artifact is anything left behind after code execution  
+> > to get a SID, get-ciminstance win32_useraccount | select name,sid  
+> > wmic useraccount get name,sid  
+> Userassisst = registry key that tracks GUI-based programs  
+> > Get-ItemProperty 'REGISTRY::HKEY_USERS\*\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\UserAssist\{CEBFF5CD-ACE2-4F4F-9178-9926F41749EA}\Count'  
+> > get-itemproperty 'REGISTRY::HKEY_USERS\*\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\UserAssist\{F4E57C4B-2036-45F0-A9AB-443BCFE33D9F}\Count'  
+> Background Activity Manager(BAM) = controls activity of background applications  
+> > get-item property 'HKLM:\SYSTEM\CurrentControlSet\Services\bam\(state)\UserSettings\*'  
+> recycle bin = useful for forensics  
+> > gci 'C:\$RECYCLE.BIN' -Recurse -Verbose -Force | select *  
+> prefetch = files created when run from somewhere for the first time  
+> > gci -Path 'C:\Windows\Prefetch' -ErrorAction Continue | select * | select -first 5  
+> jump lists = taskbar that allows users to jump to recently accessed items  
+> > gci -Recurse C:\Users\*\AppData\Roaming\Microsoft\Windows\Recent -ErrorAction Continue | select FullName, LastAccessTime  
+> recent files = last files and folders opened  
+> > gci 'REGISTRY::HKEY_USERS\*\Software\Microsoft\Windows\CurrentVersion\Explorer\RecentDocs'  
+> > [System.Text.Encoding]::Unicode.GetString((gp "REGISTRY::HKEY_USERS\*\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\RecentDocs\.txt")."0")  
+> > Get-Item "REGISTRY::HKEY_USERS\*\Software\Microsoft\Windows\CurrentVersion\Explorer\RecentDocs\.txt" | select -Expand property | ForEach-Object { [System.Text.Encoding]::Default.GetString((Get-ItemProperty -Path "REGISTRY::HKEY_USERS\*\Software\Microsoft\Windows\CurrentVersion\Explorer\RecentDocs\.txt" -Name $_).$_)}  
+> browser artifacts = stores details for each user  
+> > .\strings.exe 'C:\Users\<username>\AppData\Local\Google\Chrome\User Data\Default\History'  
+> get-childitem 'C:\$Recycle.Bin' -force -recurse | foreach-object { if (($_.Name).StartsWith('$I')) { Write-host "$_" -nonewline; write-host " --> " -foregroundcolor green -nonewline ; write-host $(get-content $_.fullname) } }  
+
+## afternoon  
