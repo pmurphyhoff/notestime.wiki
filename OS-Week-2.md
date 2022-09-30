@@ -187,7 +187,7 @@
 ### recycle bin  
 > useful for forensics  
 > gci 'C:\$RECYCLE.BIN' -Recurse -Verbose -Force | select *  
-> get-childitem 'C:\$Recycle.Bin' -force -recurse | foreach-object { if (($_.Name).StartsWith('$I')) { Write-host "$_" -nonewline; write-host " --> " -foregroundcolor green -nonewline ; write-host $(get-content $_.fullname) } }  
+> get-childitem 'C:\$Recycle.Bin\' -force -recurse | foreach-object {if (($_.Name).StartsWith('$')) {Write-host "$_" -nonewline; write-host " ---> " -foregroundcolor green -nonewline; write-host $(get-content $_.fullname) } }  
 ### prefetch  
 > files created when run from somewhere for the first time  
 > gci -Path 'C:\Windows\Prefetch' -ErrorAction Continue | select * | select -first 5  
