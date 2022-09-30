@@ -173,7 +173,7 @@
 ### CTF-ds  
 # Day 3  
 ## morning  
-### windows logging  
+### windows artifacts  
 > artifact is anything left behind after code execution  
 > to get a SID, get-ciminstance win32_useraccount | select name,sid  
 > wmic useraccount get name,sid  
@@ -198,5 +198,10 @@
 > $History = (Get-Content 'C:\users\<username>\AppData\Local\Google\Chrome\User Data\Default\History') -replace "[^a-zA-Z0-9\.\:\/]",""  
 > $History| Select-String -Pattern "(https|http):\/\/[a-zA-Z_0-9]+\.\w+[\.]?\w+" -AllMatches|foreach {$_.Matches.Groups[0].Value}| ft  
 ### windows auditing  
+> auditpol.exe, /get /category:*, /set /subcategory:"<whatever>" /success:<enable/disable>  
+> eventvwr, C:\windows\system32\winevt  
+> wevtutil el, wevtutil gli security  
+> get-eventlog -logname <name> -newest # | ft -wrap  
+> event ids, user to priv group = 4728, 4732, 4756, security-enabled mod = 4735, logon = 4624/5, logon type = 4  
 > 
 ## afternoon  
