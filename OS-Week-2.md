@@ -211,3 +211,40 @@
 > get-eventlog -logname <name> -newest # | ft -wrap  
 > event ids, user to priv group = 4728, 4732, 4756, security-enabled mod = 4735, logon = 4624/5, logon type = 4  
 ## afternoon  
+### CTF-ds  
+# Day 4  
+## morning  
+### linux logging  
+### authentication  
+> /var/log/auth.info  
+> /var/run/utmp for users currently logged in  
+> /var/log/wtmp for history of utmp  
+> /var/log/btmp for failed logins  
+### application  
+> apache /apache  
+> apt /apt  
+> /var/log/mysql.log  
+### system  
+> /var/log/messages catch all, legacy  
+> /var/log/syslog catch all, ubuntu/debian  
+> dmesg, device messenger (/proc/kmesg), never fills, first logs created  
+### easy logging  
+> located = /var/log  
+> config = /etc/rsyslog.conf  
+> service = /usr/sbin/rsyslogd  
+### rsyslogd  
+> user space, reads messages from /dev/log, formats from config file  
+> facility.severity standard  
+> facility codes, 0 = kernel, 1 = user, 2 = mail, 3 = system, 4 = security/auth, 5 = from syslogd  
+> severity levels, 0-7, panic, alert, crit, err, warn, notice, info, debug  
+### log enumeration  
+> separate logs by precedence and logic  
+> sync time across network  
+> control log access  
+> utilize cronjobs, logrotate = /etc/logrotate.conf  
+> tail -f, less /var/log/syslog, logger, > /var/log/messages, last -f /var/log/wtmp or btmp  
+> logging is by system/application, auditing is by user  
+> [kauditd], runs at kernel level, monitor individual syscalls, /sbin/auditd  
+> auditctl =control/config, aureport = summary reports, ausearch = query audit logs  
+> /etc/audit/audit.rules  
+## afternoon  
