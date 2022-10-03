@@ -257,4 +257,10 @@
 > /etc/audit/audit.rules  
 > journald = journalctl -d  
 > journalctl = systemd, syslog = sysv  
+> journalctl --list-boots, then -b <bootid>  
+### ssh logging  
+> auth.log, syslog, wtmp/utmp/btmp, journalctl, auditlog, messages, secure, sudo  
+> remote*  
+> dmesg  
+> journalctl --verify  
 ## afternoon  
