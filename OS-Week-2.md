@@ -75,20 +75,24 @@
 # Day 2  
 ## morning  
 ### Windows Process Validity  
+### process vs service  
 > process = running execution of code, interactive  
 > managed by OS and kernel  
 > service = code that runs in background, non-interactive  
+### finding processes or services  
 > hidden processes or services = get-process SMSS,CSRSS,LSASS | sort id  
 > boot process descriptions = get-process | select name,id,description | sort id  
 > get-ciminstance win32_process or service| select name,processid,pathname  
 > get-process | select name,id,path  
 > system processes and services should run from C:\Windows\system32  
 > look at default arguments for applications  
+### PIDS/PPIDS  
 > 5-1000 PIDs are for system level, not user space  
 > PID 0 is kernel  
 > PID 4 is system  
 > system with a pipe, process injection = not good  
 > handle = request to obtain resources outside of process  
+### enumeration  
 > Process Priority = get-process | select name,priorityclass   
 > get-ciminstance win32_process | select name,parentprocessid,processid,sessionid,commandline | ft -wrap/autosize | out-file -Width 4096 -filepath ..\wmi_process.txt  
 > tasklist /m | more  
@@ -135,17 +139,20 @@
 # Day 2  
 ## morning  
 ### linux process validity  
+### kernel vs user space  
 > for sysv, startup creates [kthreadd] and /sbin/init  
 > processes are forked from these  
 > kernel processes have PPID of 2, forked from kthreadd  
 > user processes have PPID of 1, forked from sbin/init  
 > kernel space = processes have unrestricted access to the processor and main memory  
 > user space = subset of memory, safe CPU mode, only things user can access  
+### looking at processes  
 > ps -Nlf --ppid#  --context -B/A #  
 > htop,btop  
 > Load Average = 1m,5m,15m, for each CPU 0.00 - 1.00 for percentage  
 > euid = access rights to a process  
 > ruid = who initiated the process, who can kill and send signals  
+### types of processes  
 > system call = interaction between kernel and process  
 > fork() = creates an child process underneath  
 > exec() = starts whatever is in (), replacing the existing process  
@@ -154,6 +161,7 @@
 > zombie = completed, still has an entry in (finite) process table, waiting on parent  
 > fork bomb = DOS to replicate itself  
 > remedy for fork bomb, ulimit -u 30 (max of 30 processes per user)  
+### daemons and jobs  
 > daemons are backgrounded, manage/monitors a service  
 > useful for persistence, runs through whole uptime  
 > ps --ppid 1 -lf  
