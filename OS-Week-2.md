@@ -249,10 +249,12 @@
 > separate logs by precedence and logic  
 > sync time across network  
 > control log access  
-> utilize cronjobs, logrotate = /etc/logrotate.conf  
+> utilize cronjobs, logrotate = /etc/logrotate.conf, check these too  
 > tail -f, less /var/log/syslog, logger, > /var/log/messages, last -f /var/log/wtmp or btmp  
 > logging is by system/application, auditing is by user  
 > [kauditd], runs at kernel level, monitor individual syscalls, /sbin/auditd  
 > auditctl =control/config, aureport = summary reports, ausearch = query audit logs  
 > /etc/audit/audit.rules  
+> journald = journalctl -d  
+> journalctl = systemd, syslog = sysv  
 ## afternoon  
