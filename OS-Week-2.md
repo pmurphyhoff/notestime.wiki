@@ -287,4 +287,20 @@
 > Linpmem. Winpmem, OSXpmem  
 > profile = memory layout based on the kernel of machine  
 > virus total for any suspicious files  
+### active directory  
+> group nesting = group within group  
+> local admin = use runas, never login, default local disabled  
+> give everything out at least privilege, know who you are  
+### group policy objects  
+> gpresult = query  
+> get-gpresultantsetofpolicy  
+### user enumeration  
+> methods = cmd, powershell, logs, 3rd party  
+> dstools = dsadd, get, mod, move, query  
+> powershell Active Directory = get-ADuser, new-ADuser  
+### bloodhound  
+> reveal hidden relationships and priviliges  
+> find path to Domain Admin  
+> Powerview Query  
 ## afternoon  
+### CTF-ds  
