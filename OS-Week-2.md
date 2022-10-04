@@ -264,3 +264,27 @@
 > dmesg  
 > journalctl --verify  
 ## afternoon  
+### CTF-ds  
+# Day 4  
+## morning  
+### memory analysis  
+### types of memory  
+> volatile = non-persistent, requires power to maintain, RAM  
+> non-volatile = persistent, does not require power, HD, USB  
+> if data hasn't been written to the disk yet, it lives on memory  
+> if deleted, it can be found in RAM since it hasn't been committed yet  
+> bash = .bash_history, bash plugin, mfind mcat & mls plugins  
+### order of volatility  
+> CPU registers, cache  
+> routing table, ARP cache, process table, kernel stats, memory  
+> temporary file systems  
+> disk  
+> remote logging and monitoring data  
+> physical config, network topology  
+> archival media/backups  
+### Volatility framework  
+> cross platform, each with their own tool  
+> Linpmem. Winpmem, OSXpmem  
+> profile = memory layout based on the kernel of machine  
+> virus total for any suspicious files  
+## afternoon  
