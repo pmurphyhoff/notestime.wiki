@@ -169,8 +169,8 @@
 > fg/bg fore/back ground  
 > ctrl-z/ kill -19 = stop/suspend  
 ### cron  
-> cron /etc/crontab and /etc/cron.d  
-> system cron = run as root, system-wide maintenance. /etc/crontab  
+> /etc/crontab and /etc/cron.d  
+> system cron = run as root, system-wide maintenance, /etc/crontab  
 > user cron = crontab to create jobs, /var/spool/cron/crontab  
 > crontab -u <name> <file> set equal to file  
 > crontab -l -u <user> display user contents  
