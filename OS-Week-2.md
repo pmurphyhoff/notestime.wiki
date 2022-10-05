@@ -307,5 +307,24 @@
 ### CTF-ds  
 # Day 6  
 ## morning  
-### 
+### test review  
+### windows  
+> net use * https://live.sysinternals.com  
+> netstat -anob  
+> get-process (-id|select name,path), pslist, procexp  
+> sc query, get-service  
+> artifacts, left behind after execution  
+> $Recycle bin, $I is location, $R is contents  
+> UserAssist = ROT13  
+> runkeys for users and local machine  
+> schtasks  
+> autoruns  
+> echotrail for processes  
+> powershell profiles/order of precedence, test-path  
+### linux  
+> netstat -anop/ltup  
+> systemctl status #PID  
+> /var/spool/cron/crontab = user, /etc/crontab = system  
+> ps -elf forest, htop  
+> /etc/profile, /etc/bash.bashrc  
 ## afternoon  
