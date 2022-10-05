@@ -265,7 +265,7 @@
 > journalctl --verify  
 ## afternoon  
 ### CTF-ds  
-# Day 4  
+# Day 5  
 ## morning  
 ### memory analysis  
 ### types of memory  
@@ -304,3 +304,7 @@
 > Powerview Query  
 ## afternoon  
 ### CTF-ds  
+# Day 6  
+## morning  
+### 
+## afternoon  
