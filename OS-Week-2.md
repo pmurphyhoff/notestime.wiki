@@ -324,7 +324,7 @@
 ### linux  
 > netstat -anop/ltup  
 > systemctl status #PID  
-> /var/spool/cron/crontab = user, /etc/crontab = system  
+> /var/spool/cron/crontab = user, /etc/crontabs = system  
 > ps -elf forest, htop  
 > /etc/profile, /etc/bash.bashrc  
 ## afternoon  
