@@ -7,5 +7,6 @@
 # OS  
 ## SSgt Bejarano, SSgt Harris, Sgt Woods  
 # Networking  
+## GySgt Gerwing, GySgt Stone, SSgt Garrett  
 # Security  
 # IE  
