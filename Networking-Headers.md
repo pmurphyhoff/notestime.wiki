@@ -1,6 +1,8 @@
 # Ethernet  
 ![Ethernet_II_Frame](https://user-images.githubusercontent.com/112363169/195675265-97e0bd42-c65d-4004-acf3-addaf92e0409.png)
+![CommonEthertypes](https://user-images.githubusercontent.com/112363169/195678867-0a7353ea-7457-4b9c-86ae-11ffd063ae0e.png)
 # ARP  
+![CommonEthertypes](https://user-images.githubusercontent.com/112363169/195678867-0a7353ea-7457-4b9c-86ae-11ffd063ae0e.png)
 ![ARP_Header](https://user-images.githubusercontent.com/112363169/195675381-453c131c-83d5-494e-b504-ec7402b258be.png)
 # IPv4  
 ![IPv4_Header](https://user-images.githubusercontent.com/112363169/195675417-7508aee8-c584-48fe-bd83-8ea32d04de68.png)
