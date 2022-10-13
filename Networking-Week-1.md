@@ -3,6 +3,7 @@
 > Practice CTFd: http://10.50.22.14:8000/  
 > FG: https://net.cybbh.io/public/networking/latest/index.html  
 > WhiteBoard: https://miro.com/app/board/o9J_klSqCSY=/  
+> ieee, ietf, iana, rfcs  
 # Day 1  
 ## morning  
 ### networking fundamentals  
@@ -31,3 +32,39 @@
 > APIPA and SLAAC for IPv4 and IPv6  
 ## afternoon  
 ### SCAPY  
+# Day 2  
+## morning  
+### Transport  
+> TCP header = source port 2 bytes, dest port 2 bytes, 4 byte sequence number, 4 byte acknowledgement number, 4 bit offset, 4 bit reserved, 1 byte tcp flags, 2 byte window, 2 byte checksum, 2 byte urgent pointer, 4 byte tcp options  
+> Flags = C, E, U, A, P, R, S, F  
+> Congestion Window Reduced, ECN Echo, Urgent, Ack, Push, Reset, Syn, Fin  
+> UDP header = source port 2 byte, dest port 2 byte, length 2 byte, checksum 2 byte  
+### Session  
+> SOCKS 4/5 = TCP 1080, Client/Server, 16 byte Ethernet Header, 20-40 byte IPv4/6 Header, 20-60 byte TCP Header, Variable Length Message and Data, 4 byte Ethernet Trailer  
+> BIOS/SMB = TCP 139/445 and UDP 137/138, NetBIOS, Datagram UDP 138, Session TCP 139, same Ethernet and IP Headers, TCP or UDP Header, variable NetBIOS service, SMB Protocol, and Data fields, same Trailer  
+> PPTP = TCP 1723, 2 byte length, 2 byte message type, 4 byte magic cookie, 4 byte data  
+> RPC = any port, request/response protocol, request data, receives, displays  
+### Presentation  
+> translation, formatting, encoding/encryption, compression  
+### Application  
+> FTP = TCP 20/21, Commands vs Replies, Active vs Passive, header same as SOCKS  
+> ssh = TCP 22, client/server authentication, asymmetric for key exchange, symmetric for sessions, header same as FTP, uses User and Host public keys for identification, Session Key is created by client to secure session  
+> Telnet = header same as FTP, awful  
+> SMTP = TCP 25, Commands and Responses, same Header  
+> TACACS = TCP 49, simple and extended  
+> HTTP(S) = TCP 80/443, same header, methods (get/head/post/put), status codes  
+> POP = TCP 110, same header, Commands, Replies, Capabilities  
+> IMAP = TCP 143, same header, Commands, Status Response, Capabilities  
+> RDP = TCP 3389, same header, Remote Desktop  
+> DNS = TCP/UDP 53, queries and responses, zone transfers  
+> DHCP = UDP 67/68, assigning IPs to hosts  
+> TFTP = UDP 69, Opcodes, Error Codes, UDP header instead of TCP  
+> NTP = UDP 123, network time protocol  
+> SNMP = UDP 161/162, 7 message types (Get, Set, Get Next, Get Bulk, Response, Trap, Inform), header same as TFTP  
+### Traffic Sniffing  
+> NIC takes data off the wire, Kernel converts it to raw sockets, goes through a filter, sent to user space as PCAPS  
+> Wireshark, TShark, TCPDump  
+> sudo tcpdump -i eth0 'Filter' -XX -w writetofile.pcap -r readfrompcap -v verbose  
+## afternoon  
+### BPFs  
+> 
