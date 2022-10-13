@@ -3,7 +3,10 @@
 > Practice CTFd: http://10.50.22.14:8000/  
 > FG: https://net.cybbh.io/public/networking/latest/index.html  
 > WhiteBoard: https://miro.com/app/board/o9J_klSqCSY=/  
-> ieee, ietf, iana, rfcs  
+> https://www.ieee.org/  
+> https://www.ietf.org/  
+> https://www.iana.org/  
+> rfcs  
 # Day 1  
 ## morning  
 ### networking fundamentals  
@@ -67,4 +70,10 @@
 > sudo tcpdump -i eth0 'Filter' -XX -w writetofile.pcap -r readfrompcap -v verbose  
 ## afternoon  
 ### BPFs  
-> 
+> sudo tcpdump {A} [B:C] {D} {E} {F} {G}  
+> protocol, header offset, byte length, & bitwise mask, comparison operator, result, logical operator  
+> protocol[byte offset] & 0x(bits to look at) = (bits to compare to)  
+> ip[6] & 0x40 = 0x40 for no frag  
+# Day 3  
+## morning  
+## afternoon  
