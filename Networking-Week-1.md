@@ -6,7 +6,7 @@
 > https://www.ieee.org/  
 > https://www.ietf.org/  
 > https://www.iana.org/  
-> rfcs  
+> https://www.rfc-editor.org/rfc/rfc(#)  
 # Day 1  
 ## morning  
 ### networking fundamentals  
