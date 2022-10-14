@@ -9,6 +9,7 @@
 > https://www.ietf.org/  
 > https://www.iana.org/  
 > https://www.rfc-editor.org/rfc/rfc(#)  
+> https://docs.python.org/3/library/socket.html  
 # Day 1  
 ## morning  
 ### networking fundamentals  
@@ -78,4 +79,19 @@
 > ip[6] & 0x40 = 0x40 for no frag  
 # Day 3  
 ## morning  
+### Socket Types  
+> 3 types, stream, datagram, raw  
+> stream = connection oriented and sequenced, connection establishment and teardown, TCP, SCTP, Bluetooth  
+> datagram = connectionless, quickly sending and receiving, UDP  
+> raw = direct sending and receiving of IP packets, without protocol specific formatting  
+### User vs Kernel  
+> user = stream and datagram, most common, do not require privs  
+> kernel = raw, access hardware on behalf of user application, requires privs  
+### Programming  
+> import socket, use s = socket.socket(socket.FAMILY,socket.TYPE,socket.PROTOCOL)  
+> family = AF_INET, AF_INET6, AF_UNIX  
+> type = SOCK_STREAM, SOCK_DGRAM, SOCK_RAW  
+> proto = 0, IPPROTO_RAW  
+### Raw Sockets  
+> RFC 791  
 ## afternoon  
