@@ -94,4 +94,5 @@
 > proto = 0, IPPROTO_RAW  
 ### Raw Sockets  
 > RFC 791  
+> must build all headers from scratch  
 ## afternoon  
