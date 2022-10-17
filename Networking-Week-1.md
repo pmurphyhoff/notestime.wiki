@@ -96,3 +96,21 @@
 > RFC 791  
 > must build all headers from scratch  
 ## afternoon  
+### CTF-ds  
+# Day 4  
+## morning  
+### Network reconnaissance  
+> Active vs Passive, Internal vs External  
+### Passive Recon  
+> gathering info with interaction, more time consuming, low risk  
+> identify ips, domains, sites, content, vulnerabilities  
+> tools = whois queries, job sites, phone numbers, google, OS fingerprinting  
+> external network recon, done outside of network  
+> DNS (RFC 3912), DIG, Zone Transfers, Host History, google searches, shodan  
+> DNS record types = A, AAAA, NS, CNAME, PTR, MX, TXT, SOA, SRV  
+### Network Scanning  
+> remote to local, vice versa, local to local, remote to remote  
+> range of ips vs one target  
+> single source scan vs distributed  
+> nmap and netcat  
+## afternoon  
