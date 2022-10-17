@@ -96,7 +96,135 @@
 > RFC 791  
 > must build all headers from scratch  
 ## afternoon  
-### CTF-ds  
+```
+#stream  
+#!/usr/bin/python3
+import socket
+s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+ipaddr = '127.0.0.1'
+port = 54321 
+s.connect((ipaddr, port))
+s.send(b'Hello\n')#b = bytes-like
+response, conn = s.recvfrom(1024)#recvfrom = power of 2
+print(response.decode())#default utf-8
+s.close()
+
+#datagram  
+#!/usr/bin/python3
+import socket
+s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+ipaddr = '127.0.0.1'
+port = 54321
+s.sendto(b'Hola\n', (ipaddr, port))
+response, conn = s.recvfrom(1024)
+print(response.decode())
+
+#raw (no tcp)  
+#!/usr/bin/python3
+import socket
+import sys#for system level
+from struct import *
+try:
+    s = socket.socket(socket.AF_INET, socket.SOCK_RAW, socket.IPPROTO_RAW)
+except socket.error as msg:
+    print(msg)
+    sys.exit()
+packet = ''
+src_ip = "10.1.0.1"
+dst_ip = "10.3.0.2"
+#ip header
+ip_ver_ihl = 69#ver and ihl
+ip_tos = 0#dscp and ecn
+ip_len = 0#length
+ip_id = 12345#ip identififcation
+ip_frag = 0#no frag
+ip_ttl = 64#ttl
+ip_proto = 16#TCP=6 UDP=17
+ip_check = 0#checksum
+ip_srcadd = socket.inet_aton(src_ip)#convert string to 32 bit binary
+ip_dstadd = socket.inet_aton(dst_ip)
+ip_header = pack('!BBHHHBBH4s4s', ip_ver_ihl, ip_tos, ip_len, ip_id, ip_frag, ip_ttl, ip_proto, ip_check, ip_srcadd, ip_dstadd)
+#message
+message = b'no habla ingles'
+#packet
+packet = ip_header + message
+s.sendto(packet, (dst_ip, 0))
+
+#raw with tcp header  
+#!/usr/bin/python3
+import socket
+import sys#for system level
+import array#tcp checksum array
+from struct import *
+try:
+    s = socket.socket(socket.AF_INET, socket.SOCK_RAW, socket.IPPROTO_RAW)
+except socket.error as msg:
+    print(msg)
+    sys.exit()
+packet = ''
+src_ip = "10.1.0.1"
+dst_ip = "10.3.0.2"
+#ip header
+ip_ver_ihl = 69#ver and ihl
+ip_tos = 0#dscp and ecn
+ip_len = 0#length
+ip_id = 12345#ip identififcation
+ip_frag = 0#no frag
+ip_ttl = 64#ttl
+ip_proto = 6#tcp
+ip_check = 0#checksum
+ip_srcadd = socket.inet_aton(src_ip)#convert string to 32 bit binary
+ip_dstadd = socket.inet_aton(dst_ip)
+ip_header = pack('!BBHHHBBH4s4s', ip_ver_ihl, ip_tos, ip_len, ip_id, ip_frag, ip_ttl, ip_proto, ip_check, ip_srcadd, ip_dstadd)
+#tcp header
+tcp_src = 54321#src port
+tcp_dst = 7777#dst port
+tcp_seq = 454#seq num
+tcp_ack_seq = 0#ack seq num
+tcp_data_off = 5#data offset
+tcp_reserve = 0#3 reserve bits + ns flag
+tcp_flags = 0#flags
+tcp_win = 65535#max window
+tcp_chk = 0#checksum
+tcp_urg_ptr = 0#if urg flag set
+tcp_off_res = (tcp_data_off << 4) + tcp_reserve
+#set tcp flags
+tcp_fin = 0
+tcp_syn = 1
+tcp_rst = 0
+tcp_psh = 0
+tcp_ack = 0
+tcp_urg = 0
+tcp_ece = 0
+tcp_cwr = 0
+tcp_flags = tcp_fin + (tcp_syn << 1) + (tcp_rst << 2) + (tcp_psh << 3) + (tcp_ack << 4) + (tcp_urg << 5) + (tcp_ece << 6) + (tcp_cwr <<7)
+#tcp header
+tcp_header = pack('!HHLLBBHHH', tcp_src, tcp_dst, tcp_seq, tcp_ack_seq, tcp_off_res, tcp_flags, tcp_win, tcp_chk, tcp_urg_ptr)
+#user data
+user_data = b'i took the WOOOOOCCKKKK to POLAND'
+#pseudo header
+src_address = socket.inet_aton(src_ip)
+dst_address = socket.inet_aton(dst_ip)
+reserved = 0
+protocol = socket.IPPROTO_TCP
+tcp_length = len(tcp_header) + len(user_data)
+ps_header = pack('!4s4sBBH', src_address, dst_address, reserved, protocol, tcp_length)
+ps_header = ps_header + tcp_header + user_data
+#checksum
+def checksum(data):
+    if len(data) % 2 !=0:
+        data +=b'\0'
+    res = sum(array.array("H", data))
+    res = (res >> 16) + (res & 0xffff)
+    res += res >> 16
+    return (~res) & 0xffff
+tcp_chk = checksum(ps_header)
+#repack tcp header with checksum(< not in network order)
+tcp_header = pack('!HHLLBBH', tcp_src, tcp_dst, tcp_seq, tcp_ack_seq, tcp_off_res, tcp_flags, tcp_win) + pack('H', tcp_chk) + pack('H', tcp_urg_ptr)
+#packet
+packet = ip_header + tcp_header + user_data
+s.sendto(packet, (dst_ip, 0))
+```
 # Day 4  
 ## morning  
 ### Network reconnaissance  
