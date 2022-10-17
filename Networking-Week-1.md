@@ -107,7 +107,7 @@
 > tools = whois queries, job sites, phone numbers, google, OS fingerprinting  
 > external network recon, done outside of network  
 > DNS (RFC 3912), DIG, Zone Transfers, Host History, google searches, shodan  
-> DNS record types = A, AAAA, NS, CNAME, PTR, MX, TXT, SOA, SRV  
+> DNS record types = A, AAAA, NS, CNAME, PTR, MX, TXT, SOA, SRV, AXFR  
 ### Network Scanning  
 > remote to local, vice versa, local to local, remote to remote  
 > range of ips vs one target  
