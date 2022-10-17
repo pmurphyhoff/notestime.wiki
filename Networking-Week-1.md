@@ -96,6 +96,7 @@
 > RFC 791  
 > must build all headers from scratch  
 ## afternoon  
+### packet building  
 ```
 #stream  
 #!/usr/bin/python3
