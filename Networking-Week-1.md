@@ -110,7 +110,7 @@
 > DNS record types = A, AAAA, NS, CNAME, PTR, MX, TXT, SOA, SRV, AXFR  
 ### Network Scanning  
 > remote to local, vice versa, local to local, remote to remote  
-> range of ips vs one target  
+> > range of ips vs one target  
 > single source scan vs distributed  
 > nmap and netcat  
 ## afternoon  
