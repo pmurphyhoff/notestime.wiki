@@ -272,3 +272,39 @@ T1 is listening for file, T2 has the file and sends to T3 (or waits for a connec
 > nc -lp PORT -vvv
 > nc -lp PORT -e /bin/bash  
 ## afternoon  
+### ssh    
+> v1 and v2  
+> authentication, encryption, integrity  
+> remote terminal  
+> ssh, rlogin, scp, sftp  
+> port forwarding = ssh-conn protocol, tunneling thru ssh, insecure encryption  
+### local port forwarding  
+> binds to local machine  
+> ssh -p PORT user@pivot -L localport:tgt:tgtport -NT  
+> ssh -L localport:tgt:tgtport -p PORT user@pivot -NT  
+```
+#to go thru local port to create a tunnel  
+ssh user@pivot -L 1111:tgt:22 -NT
+ssh user@localhost -p 1111 -L 2222:tgt:80 -NT
+``` 
+> proxychains = 9050, socks4 proxy, can use scripts, TCP based  
+` ssh -D PORT -p PORT user@pivot -NT `  
+> proxychains allows the use of multiple things at once  
+```
+ssh user@pivot -D 9050 -NT  
+proxychains ./netscan.sh  
+proxychains ssh user@tgt  
+```
+### remote port forwarding  
+> binds to the remote machine  
+> ssh -p PORT user@remote -R remoteport:tgt:tgt -NT  
+> ssh -R remoteport:tgt:tgtport -p PORT user@remote -NT  
+```
+#user@remoteIP using their remote 1111 port, thru your 22 port  
+ssh student@172.16.82.106 -R 1111:localhost:22 -NT  
+#user@remoteIP using your 2222, going thru their 1111  
+ssh student@172.16.82.106 -L 2222:localhost:1111 -NT  
+```
+### covert channel  
+> capability to transfer info objects between endpoints  
+> Tunnels, ICMP, DNS, HTTP(S)  
