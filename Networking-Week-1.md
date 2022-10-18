@@ -286,6 +286,7 @@ T1 is listening for file, T2 has the file and sends to T3 (or waits for a connec
 #to go thru local port to create a tunnel  
 ssh user@pivot -L 1111:tgt:22 -NT
 ssh user@localhost -p 1111 -L 2222:tgt:80 -NT
+### dynamic tunneling  
 ``` 
 > proxychains = 9050, socks4 proxy, can use scripts, TCP based  
 ` ssh -D PORT -p PORT user@pivot -NT `  
