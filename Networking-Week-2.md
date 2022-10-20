@@ -43,3 +43,4 @@
 > tunnel to box2 ssh port = ssh user@localhost(box1) -p (port connecting to ssh on box2 if needed) -L (new port):box3:(ssh port) -NT  
 > tunnel to put dynamic on box2 facing box3 = ssh user@localhost(box1) -p 11001(box2 ssh) -D 9050 (proxychains) -NT  
 ## afternoon  
+### CTF-ds  
