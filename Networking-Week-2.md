@@ -66,3 +66,4 @@
 > Adware/Spyware, Virus, Worm, Trojan (haha condoms), Rootkit, Backdoor, Botnets, Polymorphic/Metamorphic  
 > Ransomware, Mobile Code, Info Worms, BIOS/Firmware  
 ### afternoon  
+![image](https://user-images.githubusercontent.com/112363169/197208186-9f6b6f78-b8df-428b-b744-49c7848226b9.png)
