@@ -44,3 +44,25 @@
 > tunnel to put dynamic on box2 facing box3 = ssh user@localhost(box1) -p 11001(box2 ssh) -D 9050 (proxychains) -NT  
 ## afternoon  
 ### CTF-ds  
+# Day 3  
+## morning  
+### Fingerprinting   
+> fingerprinting = variances in OS's and systems, host identification  
+> Active vs passive = scanning vs sniffing  
+> P0F = passive os fingerprinting  
+> TTL, frag flag, defaults, window size, and options, /etc/p0f/p0f.fp  
+> p0f -r <pcap>  
+> baselining = snapshot of network, no standard, 7 days, determines state of network, isolate resources, verify traffic  
+> analysis thru wireshark, protocol hierarchy, conversations, endpoints, I/O graph, ipv4/6, expert info  
+### Data Collection  
+> sensors, inline and passive  
+> Data Types = Full Packet Capture, Session, Statistical, Packet Strings, Alert and Logs  
+> to collect, use TAP, SPAN, or ARP spoofing  
+### Detection/Indicators  
+> Indicators of Attack (IOA) = Proactive, focus on the intention, sus actions, looking for vulnerabilities  
+> Indicators of Compromise (IOC) = Reactive, Forensic evidence, need to find information  
+> look for = .exe, NOP Sled, repeats, signatures, mismatches, unusual traffic, anything off baseline  
+### Malware  
+> Adware/Spyware, Virus, Worm, Trojan (haha condoms), Rootkit, Backdoor, Botnets, Polymorphic/Metamorphic  
+> Ransomware, Mobile Code, Info Worms, BIOS/Firmware  
+### afternoon  
