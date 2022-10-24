@@ -102,11 +102,26 @@ sudo iptables -A INPUT/OUTPUT -p tcp -m multiport --ports 22,6010,6011,6012 -j A
 sudo iptables-save > iptables.conf  
 sudo iptables-restore < iptables.conf  
 ```
-> nft add table (Family = ip, ip6, inet, arp, bridge, netdev) (table = Name)  
-> nft add chain (family) (table) (chain = name) { type (type = filter, route, nat) hook (hook = prerouting, ingress, input, forward, output, postrouting) priority (priority = 0) \; policy (accept or drop) \;}  
-> nft add rule (family) (table) (chain) matches (ip, ip6, tcp, udp, icmp, ether) (statement = log, accept, drop, reject, counter, nat)  
-> nft {list|flush} ruleset  
-> nft {delete | list | flush } chain (family) (table) (chain)  
+```
+sudo apt-get install nftables -y  
+nft add table (Family = ip, ip6, inet, arp, bridge, netdev) (table = Name)  
+nft add chain (family) (table) (chain = name) { type (type = filter, route, nat) hook (hook = prerouting, ingress, input, forward, output, postrouting) priority (priority = 0) \; policy (accept or drop) \;}  
+nft add/insert rule (family) (table) (chain) (matches = ip, ip6, tcp, udp, icmp, ether) (statement = log, accept, drop, reject, counter, nat)  
+nft insert rule ip filter input/output tcp dport/sport 22 accept  
+nft list ruleset -ann  
+nft {list|flush} ruleset  
+nft {delete | list | flush } table (family) (table)  
+nft {delete | list | flush } chain (family) (table) (chain)  
+nft list table (family) (table) -a  
+sudo nft add rule ip filter input ip saddr <ip> drop  
+sudo nft add rule ip filter output ip daddr <ip> drop  
+sudo nft insert rule ip filter input position <handle #> ip saddr <ip> drop  
+sudo nft delete rule ip filter input <handle #>  
+sudo nft list ruleset > nft.conf  
+#change default back to accept  
+sudo nft flush ruleset  
+sudo nft -f nft.conf  
+```
 ## afternoon  
 ### Filtering Devices, Mechanisms, and Layers  
 ![T1_Filtering_Devices_Mechanisms Layer](https://user-images.githubusercontent.com/112363169/197529196-3822ff61-848c-41c4-8f69-c3d9f72859d8.jpg)  
