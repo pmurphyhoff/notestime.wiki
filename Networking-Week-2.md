@@ -66,4 +66,23 @@
 > Adware/Spyware, Virus, Worm, Trojan (haha condoms), Rootkit, Backdoor, Botnets, Polymorphic/Metamorphic  
 > Ransomware, Mobile Code, Info Worms, BIOS/Firmware  
 ### afternoon  
-![image](https://user-images.githubusercontent.com/112363169/197208186-9f6b6f78-b8df-428b-b744-49c7848226b9.png)
+![image](https://user-images.githubusercontent.com/112363169/197208186-9f6b6f78-b8df-428b-b744-49c7848226b9.png)  
+# Day 4  
+## morning  
+### Filtering  
+> Filter by different things, such as email, application, MAC or network traffic  
+> decrease workload on network, efficiently flow data, verify traffic, obfuscate  
+> Different filters use different mechanisms to work on different layers  
+> From physical filters to virtual filters, ACLs to firewalls, Layer 2 to 7  
+> Whitelist (allowed) vs blacklist (blocked)  
+> Implicit vs Explicit  
+> Network devices routed vs transparent  
+> IDS vs IPS  
+> Filtering Device Placements  
+> Firewall Filtering = Stateless vs Stateful  
+> Ingress vs Egress  
+### Host Based  
+> 
+## afternoon  
+### Filtering Devices, Mechanisms, and Layers  
+![T1_Filtering_Devices_Mechanisms Layer](https://user-images.githubusercontent.com/112363169/197529196-3822ff61-848c-41c4-8f69-c3d9f72859d8.jpg)  
