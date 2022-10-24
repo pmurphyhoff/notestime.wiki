@@ -89,10 +89,19 @@
 > Prerouting, Input, Forward, Output, Postrouting  
 > Tables -> Chains -> Rules (what to match, what action to perform)  
 > before you flush, set it back to default accept  
-> iptables -t (table) -P (chain) (ACCEPT)  
-> iptables -t (table) -F  
-> iptables -t (table name) -A/I INPUT/OUTPUT -p (protocol) --dport/sport -m multiport --ports -j ACCEPT/REJECT/DROP  
-> sudo iptables -L -n --line-numbers  
+```
+iptables -t (table) -P (chain) (ACCEPT)  
+iptables -t (table) -F  
+iptables -t (table name) -A/I INPUT/OUTPUT -p (protocol) --dport/sport -m multiport --ports -j ACCEPT/REJECT/DROP  
+sudo iptables -L -n --line-numbers  
+sudo iptables -A INPUT -f -j DROP  
+sudo iptables -A INPUT -i eth0 -p tcp --syn -m limit --limit 10/second -j ACCEPT  
+sudo iptables -A INPUT -m state --state INVALID -j DROP  
+for CHAIN in INPUT FORWARD OUTPUT;do sudo iptables -P $CHAIN ACCEPT;done  
+sudo iptables -A INPUT/OUTPUT -p tcp -m multiport --ports 22,6010,6011,6012 -j ACCEPT  
+sudo iptables-save > iptables.conf  
+sudo iptables-restore < iptables.conf  
+```
 > nft add table (Family = ip, ip6, inet, arp, bridge, netdev) (table = Name)  
 > nft add chain (family) (table) (chain = name) { type (type = filter, route, nat) hook (hook = prerouting, ingress, input, forward, output, postrouting) priority (priority = 0) \; policy (accept or drop) \;}  
 > nft add rule (family) (table) (chain) matches (ip, ip6, tcp, udp, icmp, ether) (statement = log, accept, drop, reject, counter, nat)  
