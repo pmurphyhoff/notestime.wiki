@@ -77,10 +77,11 @@
 > Whitelist (allowed) vs blacklist (blocked)  
 > Implicit vs Explicit  
 > Network devices routed vs transparent  
-> IDS vs IPS  
+> IDS (out of line) vs IPS (inline)  
 > Filtering Device Placements  
 > Firewall Filtering = Stateless vs Stateful  
 > Ingress vs Egress  
+> Inline vs Outline  
 ### Host Based  
 > 
 ## afternoon  
