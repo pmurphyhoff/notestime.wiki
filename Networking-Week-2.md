@@ -83,7 +83,19 @@
 > Ingress vs Egress  
 > Inline vs Outline  
 ### Host Based  
-> 
+> Windows Defender vs IpTables  
+> IpTables = Netfilter Framework  
+> provides packet filtering, stateless/stateful Firewalls, NAT and PAT  
+> Prerouting, Input, Forward, Output, Postrouting  
+> Tables -> Chains -> Rules (what to match, what action to perform)  
+> before you flush, set it back to default accept  
+> iptables -t (table) -P (chain) (ACCEPT)  
+> iptables -t (table) -F  
+> nft add table (Family = ip, ip6, inet, arp, bridge, netdev) (table = Name)  
+> nft add chain (family) (table) (chain = name) { type (type = filter, route, nat) hook (hook = prerouting, ingress, input, forward, output, postrouting) priority (priority = 0) \; policy (accept or drop) \;}  
+> nft add rule (family) (table) (chain) matches (ip, ip6, tcp, udp, icmp, ether) (statement = log, accept, drop, reject, counter, nat)  
+> nft {list|flush} ruleset  
+> nft {delete | list | flush } chain (family) (table) (chain)  
 ## afternoon  
 ### Filtering Devices, Mechanisms, and Layers  
 ![T1_Filtering_Devices_Mechanisms Layer](https://user-images.githubusercontent.com/112363169/197529196-3822ff61-848c-41c4-8f69-c3d9f72859d8.jpg)  
