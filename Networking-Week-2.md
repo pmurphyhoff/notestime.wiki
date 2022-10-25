@@ -125,3 +125,25 @@ sudo nft -f nft.conf
 ## afternoon  
 ### Filtering Devices, Mechanisms, and Layers  
 ![T1_Filtering_Devices_Mechanisms Layer](https://user-images.githubusercontent.com/112363169/197529196-3822ff61-848c-41c4-8f69-c3d9f72859d8.jpg)  
+# Day 5  
+## morning  
+### IDS/IPS  
+> Placement = inline or out of line  
+> Recognition Methods = Signature or Heuristic  
+### Snort  
+> header = action protocol s.ip s.port direction d.ip d.port (match conditions;)  
+> actions = alert, log, pass, drop, reject  
+> protocol = tcp, udp, icmp, ip  
+> direction = inbound or outbound  
+> rule (in parentheses) = msg, reference, sid, rev, Classtype, priority, metadata  
+> payload detection = content, |HEX|, nocase, depth, distance, within, offset  
+> non-payload detection = flow, ttl, tos, ipopts, seq, ack, flags, itype, icode  
+> post detection = logto, session, react, tag, activates, activated_by, count  
+> supression = type (limit, threshold, both), track (by_src, by_dst), count (#), seconds (#)  
+### Attacking/Evading  
+> Insertion = IDS accepts your packet, host does not get the packet  
+> Evasion = IDS does not accept packet, host gets the packet  
+> technical attacks = fragmented packets out of order, manipulation of headers/options, overlapping packets, sending data during TCP handshake  
+> human attacks = during times of low manpower, during high activity times  
+> link IDS/IPS to other tools, multiconfig, tuning, Host-based  
+## afternoon  
