@@ -131,6 +131,7 @@ sudo nft -f nft.conf
 > Placement = inline or out of line  
 > Recognition Methods = Signature or Heuristic  
 ### Snort  
+> sudo snort -D -l /var/log/snort -c /etc/snort/snort.conf  
 > header = action protocol s.ip s.port direction d.ip d.port (match conditions;)  
 > actions = alert, log, pass, drop, reject  
 > protocol = tcp, udp, icmp, ip  
