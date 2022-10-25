@@ -132,6 +132,7 @@ sudo nft -f nft.conf
 > Recognition Methods = Signature or Heuristic  
 ### Snort  
 > sudo snort -D -l /var/log/snort -c /etc/snort/snort.conf  
+> alert icmp any any -> 10.10.0.40 any ( msg: "ping"; sid: 2021; rev: 1; )
 > header = action protocol s.ip s.port direction d.ip d.port (match conditions;)  
 > actions = alert, log, pass, drop, reject  
 > protocol = tcp, udp, icmp, ip  
