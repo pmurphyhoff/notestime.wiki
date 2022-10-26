@@ -161,5 +161,27 @@ sudo nft -f nft.conf
 > fragmented = tcpdump -r pcap 'ip[6] & 0x20 = 0x20 || ip[6:2] & 0x1fff > 0'  
 > Dont FragFlag + RST+FIN = tcpdump -r pcap 'ip[6] & 0x40 = 0x40 && tcp[13] = 5'  
 > src ip sending syn/acks = tcpdump -r pcap 'ip[12:4] = 0xIPinHEX && (tcp[13] = 18)'  
-## Moving the dynamic tunnel  
-> 
+## Socket  
+```
+#!/usr/bin/python3
+import socket
+s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+ipaddr = '10.1.1.25'#(cap3IP)
+port = 4869 #(discovered port)
+s.connect((ipaddr, port))
+s.send(b'Hi')#b = bytes-like
+response, conn = s.recvfrom(1024)#recvfrom = power of 2
+print(response.decode())#default utf-8
+s.close()
+```
+## Finding the message from Cap5  
+> tcpdump -i eth1 (1.1.1.0/25 network) -XX  
+> wait for message and base64 it  
+## Finding the next pivot  
+> tcpdump -i eth0 'udp port 520' -vv -XX (ripv2 port, look for network advertised)  
+## On that box  
+> proxychains wget -r on port 80  
+> change your ttl using iptables to 255  
+> iptables -t mangle -A OUTPUT -j TTL --ttl-set 255  
+> nmap -Pn IP -p 1000-9000 -T4  
+## 
