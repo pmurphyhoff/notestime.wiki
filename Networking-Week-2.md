@@ -149,3 +149,17 @@ sudo nft -f nft.conf
 > human attacks = during times of low manpower, during high activity times  
 > link IDS/IPS to other tools, multiconfig, tuning, Host-based  
 ## afternoon  
+
+# CAPSTONE  
+## Setting up first tunnel + Dynamic  
+> ssh student@localhost -L 11001:10.50.29.115:22 -NT (to pivot)  
+> ssh net1_student10@localhost -p 11001 -D 9050 -NT (place dynamic on pivot)  
+> proxychains nmap + wget -r on all  
+> proxychains telnet on 23s to do recon  
+## BPFs  
+> DSCP of 26 to dst ip = tcpdump -r pcap 'ip[6]>>2 =26 && ip[16:4] = 0xIPinHEX'  
+> fragmented = tcpdump -r pcap 'ip[6] & 0x20 = 0x20 || ip[6:2] & 0x1fff > 0'  
+> Dont FragFlag + RST+FIN = tcpdump -r pcap 'ip[6] & 0x40 = 0x40 && tcp[13] = 5'  
+> src ip sending syn/acks = tcpdump -r pcap 'ip[12:4] = 0xIPinHEX && (tcp[13] = 18)'  
+## Moving the dynamic tunnel  
+> 
