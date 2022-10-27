@@ -215,4 +215,6 @@ nmap -Pn ID/CIDR -p 21-23,80 -T4
 ## scp pcap back to IH  
 > move dynamic to cap13  
 > proxychains scp net1_student10@192.168.10.101:pcap.pcap .  
-> 
+## Snort  
+> /etc/snort, cat the config files, look thru rules  
+> to find logging, ps -elf | grep snort  
