@@ -184,4 +184,35 @@ s.close()
 > change your ttl using iptables to 255  
 > iptables -t mangle -A OUTPUT -j TTL --ttl-set 255  
 > nmap -Pn IP -p 1000-9000 -T4  
-## 
+## Reverse Tunnel from Cap7 to Cap6  
+> using tunnel from IH to cap6 (11001 to cap6 port 7777)  
+> tunnel from cap6 to cap7 telnet (11002 to cap7 port 23)  
+> tunnel from cap7 to cap6 ssh (ON CAP7, reverse back to cap6 ssh)  
+> ssh user@cap6 -p (ssh port) -R 11099:localhost:(ssh port on cap7)  
+> on IH, open new port to access the 11099 on cap6  
+> ssh user@localhost -p 11001 (lands on cap6) -L 11003:localhost:11099 (11003 on IH lands on cap7 ssh thru cap6 ssh)  
+## find the cap8  
+> move dynamic to the cap7 and scan the new network  
+> ssh user@localhost -p 11003 -D 9050  
+> nmap the network  
+> wget ftp and http ports  
+## from cap8 to internal  
+> ip a, and find the private network  
+> move dynamic up one tunnel to the cap8, and scan  
+> ping the network from the 8, then nmap hosts  
+> wget -r hints  
+## finding hosts  
+> ip a on every box to find networks  
+> https://www.adminsub.net/ipv4-subnet-calculator/  
+> then scan that subnet with  
+```
+for i in {1..254};do (ping -c 1 IP.$i 2>/dev/null | grep "bytes from"&);done
+```    
+> then nmap the hosts  
+```
+nmap -Pn ID/CIDR -p 21-23,80 -T4  
+```
+## scp pcap back to IH  
+> move dynamic to cap13  
+> proxychains scp net1_student10@192.168.10.101:pcap.pcap .  
+> 
