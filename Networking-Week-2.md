@@ -188,9 +188,9 @@ s.close()
 > using tunnel from IH to cap6 (11001 to cap6 port 7777)  
 > tunnel from cap6 to cap7 telnet (11002 to cap7 port 23)  
 > tunnel from cap7 to cap6 ssh (ON CAP7, reverse back to cap6 ssh)  
-> ssh user@cap6 -p (ssh port) -R 11099:localhost:(ssh port on cap7)  
+> ssh user@cap6(internal ip) -p (ssh port on cap6) -R (remote port opened on the cap6) 11099:localhost(cap7):(ssh port on cap7)  
 > on IH, open new port to access the 11099 on cap6  
-> ssh user@localhost -p 11001 (lands on cap6) -L 11003:localhost:11099 (11003 on IH lands on cap7 ssh thru cap6 ssh)  
+> ssh user@localhost -p 11001 (lands on cap6) -L 11003:localhost:11099 (11003 on IH lands on cap7 ssh thru cap6 reverse ssh)  
 ## find the cap8  
 > move dynamic to the cap7 and scan the new network  
 > ssh user@localhost -p 11003 -D 9050  
@@ -218,3 +218,7 @@ nmap -Pn ID/CIDR -p 21-23,80 -T4
 ## Snort  
 > /etc/snort, cat the config files, look thru rules  
 > to find logging, ps -elf | grep snort  
+# CappyStoney  
+> recon (host discovery {nmap, nc, scan, ping sweep}, port discovery {nmap, nc, netscan.sh}, port validation {nc banner grab}, follow on {connect or wget -r})  
+> scan method (quick scan {21-23, 80}, ports from hints, common {0-1023}, chunks {2000}, hail mary {0-65535})  
+> passive recon (hostname, ip a, ip neigh, ls -l /usr/share/cctc, ss -nltp, uname -a)  
