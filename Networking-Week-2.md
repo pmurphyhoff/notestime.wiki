@@ -222,3 +222,13 @@ nmap -Pn ID/CIDR -p 21-23,80 -T4
 > recon (host discovery {nmap, nc, scan, ping sweep}, port discovery {nmap, nc, netscan.sh}, port validation {nc banner grab}, follow on {connect or wget -r})  
 > scan method (quick scan {21-23, 80}, ports from hints, common {0-1023}, chunks {2000}, hail mary {0-65535})  
 > passive recon (hostname, ip a, ip neigh, ls -l /usr/share/cctc, ss -nltp, uname -a)  
+```
+ssh student@localhost -L 11001:10.50.20.228:7777 -NT
+ssh net1_student10@localhost -p 11001 -L 11002:10.2.2.7:23 -NT
+ssh net1_student10@10.2.2.6 -p 7777 -R 11099:localhost:2222 -NT
+ssh net1_student10@localhost -p 11001 -L 11003:localhost:11099 -NT
+ssh net1_student10@localhost -p 11003 -L 11004:10.10.10.182:504 -NT
+ssh net1_student10@localhost -p 11005 -D 9050 -NT
+ssh net1_student10@localhost -p 11004 -L 11005:192.168.10.111:22 -NT
+ssh net1_student10@localhost -p 11005
+```
