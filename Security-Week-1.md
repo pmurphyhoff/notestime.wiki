@@ -103,6 +103,46 @@ cat /usr/home/.ssh/authorized_keys
 ## afternoon  
 # Day 3  
 ## morning  
+### SQL  
+> https://sqlbolt.com  
+> Structured Query Language- ANSI Standard  
+> Commands  
+```
+SELECT | Extracts data from a database
+UNION | Used to COMBINE the result-set of TWO OR MORE SELECT STATEMENTS
+USE | Selects the DB to use
+UPDATE | Updates data in a database
+DELETE | Deletes data from a database
+INSERT INTO | Inserts new data into a database
+CREATE DATABASE | Creates a new database
+ALTER DATABASE | Modifies a database
+CREATE TABLE | Creates a new table
+ALTER TABLE | Modifies a table
+DROP TABLE | Deletes a table
+CREATE INDEX | Creates an index (search key)
+DROP INDEX | Deletes an index
+```
+### Injections  
+> Use Valid SQL Queries to run  
+> Input fields must be sanitized, and misconfigs can lead to vulnerabilities  
+> Strings vs Integers  
+> Information_Schema  
+> Get vs Post  
+> Unsanitized = To find input fields use ' (single quote)  
+> Sanitized = input fields are checked, can't contain single quote  
+> single quote closes a variable  
+> truth statements, server opens/close with single quotes  
+> semi-colon (;) to stack statements  
+> You can place the truth statements within the url  
+> UNION SELECT ...,... FROM ... WHERE... to nest statements  
+> # or -- tells Database to ignore everything after  
+> load_file("/etc/passwd") #  
+> write_file("")  
+> table_schema, table_name, from information_schema.tables  
+> @@version  
+> database()  
+> columns, table, database  
+> column_name, table_name, database_name  
 ## afternoon  
 # Day 4  
 ## morning  
