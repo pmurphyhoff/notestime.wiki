@@ -146,4 +146,20 @@ DROP INDEX | Deletes an index
 ## afternoon  
 # Day 4  
 ## morning  
+### Reverse Engineering  
+> x86_64 Assembly  
+> %rax (first return register), %rbp (base pointer, keeps track of stack's base), %rsp (stack pointer, top of stack)  
+> Heap = allocatable, Stack = passing arguments, General Register (store data, or memory address location), Control (changes or controls the behavior of a CPU), Flags (Current State of Processor)  
+> Memory Offset = Instruction Pointer (holds memory address for next instruction)  
+> Workflow = Static, Behavioral, Dynamic, Disassembly, Document Findings  
+> Debug, Disassemble, Find the Problem, Adjust the Instructions, Apply, Save, Execute  
+```
+MOV rax, rbx #rbx value moves overwrites rax value  
+#open ghidra, start a project, click the dragon, import file  
+#search, search for strings, go to that place in memory, analyze, convert as needed  
+#looks for things discovered during static analysis  
+#look back through functions and variables  
+#param1 = user input  
+
+```
 ## afternoon  
