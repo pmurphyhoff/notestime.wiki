@@ -160,6 +160,5 @@ MOV rax, rbx #rbx value moves overwrites rax value
 #looks for things discovered during static analysis  
 #look back through functions and variables  
 #param1 = user input  
-
 ```
 ## afternoon  
