@@ -6,6 +6,27 @@
 > Just do it  
 # Day 2  
 ## morning  
+### Exploit Development  
+> Heap allocates to the stack, registers  
+> Registers store arguments and elements  
+> Base pointer (base), stack pointer(next in stack), instruction pointer(next intruction)  
+> Want to overwrite all of the stack, take control of function/program  
+> Want your shell code to execute  
+> Non-executable stack, canaries, Address Space Layout Randomization, Data Execution Prevention  
+> canaries are generated at runtime, leak the canary, put it back in, keep going  
+> gdb = pdisass (name of function), red = vulnerable, infofunctions  
+> wiremask.eu (buffer overflow generator)  
+> to INPUT your scripts OUTPUT, run <<<$(python3 linuxbuff.py)  
+> find a jump to somewhere, overwrite up to there, jump to something that you overwrote, shellcode should reside there  
+### Stack Canaries  
+> read the data in the stack canary, we can send it back to the program later because the canary stays the same throughout execution  
+> first byte of the stack canary a NULL, meaning that string functions will stop when they hit it  
+> partially overwrite and then put the NULL back or find a way to leak bytes at an arbitrary stack offset  
+> env - gdb func, show env, unset env COLUMNS/LINES, info proc map, find /b (start of heap), (beginning of stack), 0xff, 0xe4  
+> if you use peda, run it, info proc map, jmpcall esp (memory address at beginning of heap)  
+> msfvenom -p linux/x86/exec CMD="whoami && ifconfig" -b '\x00\xff\x0A\x0D' -f python  
+> copy the shellcode, create the nop sled, ./func <<<$(python3 linuxbuff.py)  
+> msfconsole, use payload/linux/x86/exec, show options, set CMD "whoami && ifconfig", generate -b '\x00\xff\x0A\x0D' -f python  
 ## afternoon  
 # Day 3  
 ## morning  
