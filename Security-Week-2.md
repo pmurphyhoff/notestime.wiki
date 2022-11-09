@@ -22,6 +22,7 @@
 > read the data in the stack canary, we can send it back to the program later because the canary stays the same throughout execution  
 > first byte of the stack canary a NULL, meaning that string functions will stop when they hit it  
 > partially overwrite and then put the NULL back or find a way to leak bytes at an arbitrary stack offset  
+### Shellcode  
 > env - gdb func, show env, unset env COLUMNS/LINES, info proc map, find /b (start of heap), (beginning of stack), 0xff, 0xe4  
 > if you use peda, run it, info proc map, jmpcall esp (memory address at beginning of heap)  
 > msfvenom -p linux/x86/exec CMD="whoami && ifconfig" -b '\x00\xff\x0A\x0D' -f python  
