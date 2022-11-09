@@ -1,6 +1,10 @@
 # Day 1  
 ## morning  
-### OCO Brief  
+### CTFs  
+> Stack number 14  
+> User: PAMU-007-M  
+> Pass: Eta0RPadogUVAK1  
+> PIVOT: 10.50.34.25  
 ## afternoon  
 ### Patching  
 > Just do it  
