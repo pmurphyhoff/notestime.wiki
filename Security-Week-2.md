@@ -43,6 +43,30 @@
 ## afternoon  
 # Day 3  
 ## morning  
+### Post Exploitation  
+> Enumerate the hosts, net user | cat/etc/passwd  
+> Enumerate the process, tasklist /v | ps -elf  
+> Enumerate the services, tasklist /svc | chkconfig or systemctl --type=service  
+> Enumerate the network, ipconfig /all | ifconfig -a or ip a  
+### Linux  
+> whoami and hostname  
+> ip a, ip neigh  
+> ps -elf  
+> rsyslog, security apps, scripts  
+> uname -a  
+> w  
+> ss -nltp  
+> pstree, htop  
+> sudo -L  
+> /etc/passwd and /etc/shadow  
+### Windows  
+> whoami, hostname  
+> ipconfig /all  
+> netstat /anop  
+> net user, localgroup  
+> tasklist  
+> look through Users and System32  
+> services.msc  
 ## afternoon  
 # Day 4  
 ## morning  
