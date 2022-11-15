@@ -69,6 +69,35 @@
 > services.msc  
 > C:\Windows\System32\drivers\etc\hosts  
 > Look through Registry  
+### Control Sockets  
+```
+> place the sockets in .ssh  
+> mkdir cm  
+#create first master socket to grayhost  
+> ssh -M -S ~/.ssh/cm/gray -o "ControlPersist=10m" student@<IP>  
+# access the socket  
+> ssh -o "ControlPath=~/.ssh/cm/gray" gray  
+# use it to navigate through the targets, using original master socket  
+> ssh -O forward -L 11001:192.168.28.100:2222 -S ~/.ssh/cm/gray T1  
+> ssh -p 11001 comrade@0.0.0.0  
+> ssh -O forward -L 11002:192.168.28.120:4242 -S ~/.ssh/cm/gray T1  
+> ssh -p 11002 comrade@0.0.0.0  
+> ssh -O forward -L 11003:192.168.28.111:2222 -S ~/.ssh/cm/gray T1  
+> ssh -p 11003 comrade@0.0.0.0  
+# create a second master socket, through one of the first ones  
+> ssh -M -S ~/.ssh/cm/T2 -o "ControlPersist=10m" -p 11003 comrade@0.0.0.0  
+> ssh -o "ControlPath=~/.ssh/cm/T2" T2  
+# scp through that master socket  
+> scp -o "ControlPath=~/.ssh/cm/T2" a:/tmp/nuclearlaunchcodes.txt /home/student/sockets.txt  
+> to close, just change your sockets from forward to cancel  
+> in /home/student/.ssh, vim config  
+Host gray
+Hostname IP
+User student
+ControlPath ~/.ssh/cm/gray
+ControlMaster auto
+Password 
+```
 ## afternoon  
 # Day 4  
 ## morning  
