@@ -67,6 +67,8 @@
 > tasklist  
 > look through Users and System32  
 > services.msc  
+> C:\Windows\System32\drivers\etc\hosts  
+> Look through Registry  
 ## afternoon  
 # Day 4  
 ## morning  
