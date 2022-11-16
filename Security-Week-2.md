@@ -101,4 +101,34 @@ Password
 ## afternoon  
 # Day 4  
 ## morning  
+### Windows
+> Kernel mode vs User mode  
+> Privileged vs Unprivileged  
+> Access Tokens, SIDs, DACLs, SACLs  
+> DLL Search Order = KnownDLLs, run directory, GetSystemDirectory(), GetWindowDirectory(), current directory  
+> Integrity Levels = Untrusted, Low, Medium, High, System  
+> UAC = notifications about programs/services making changes to the computer  
+> Executable run levels = asInvoker, highestAvailable  
+> Scheduled Tasks/Services = System Level, vulnerable executables, permissions  
+> Task Scheduler = look at general, trigger, action, author, creation time  
+> check properties of anything started, find vulnerabilities, find the dlls, replace them  
+> using procmon, apply filters to find exactly what you need  
+> look for name not founds  
+> use msfvenom to build a dll to inject and hijack with  
+> upload the dll to the windows machine, place it where it needs to go, run  
+> scp student@10.50.27.45:/home/student/SEC/Windows/SSPICLI.dll C:\Users\Student\Desktop  
+> find the services, go through services with no description, go through properties  
+> if you can write to the directory you can replace the binary to do whatever you want  
+> use msfvenom again, create an executable and upload it  
+> check the start mechanisms for services  
+> check the registry, look through run and runonce  
+> HKLM vs HKCU  
+> auditpol /get /category:*  
+> eventvwr  
+> Application, Security, System Logs  
+> look through event ids  
+> be wary of logs  
+## afternoon  
+# Day 5  
+## morning  
 ## afternoon  
