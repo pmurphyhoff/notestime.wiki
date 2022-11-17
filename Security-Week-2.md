@@ -173,7 +173,7 @@ Password
 > <facility>.<pririty>, where it is saved at  
 > @@ or @, port 514 indicates the remote logging  
 ```
- Numerical             Facility
+             Numerical      Facility
              Code
 
               0             kernel messages
