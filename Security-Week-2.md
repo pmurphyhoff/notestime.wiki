@@ -175,7 +175,6 @@ Password
 ```
              Numerical      Facility
              Code
-
               0             kernel messages
               1             user-level messages
               2             mail system
