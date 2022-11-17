@@ -131,4 +131,75 @@ Password
 ## afternoon  
 # Day 5  
 ## morning  
+### Linux  
+### Privilege Escalation = do things that regular users cannot  
+> Lateral Escalation  
+> hostname and whoami  
+> sudo -l  
+> gtfobins  
+> crontabs, nonstandard programs  
+> buffer overflow  
+> SUID/GUID permissions  
+> watch out for nonstandard programs, scripts  
+> /tmp, /etc/shadow  
+> $PATH  
+> crontab guru  
+> /var/spool/cron/crontabs  
+> gdb + sudo -l  
+### Persistence  
+> continuous access, good to do first  
+> look for listeners, cronjobs, weird scripts  
+> initial access, persistence, escalation, new persistence, remove old  
+> adding vs hijacking an account  
+> Bootprocess persistence  
+> Outdated Kernel Modules/versions  
+### Covering Tracks  
+> Plan your steps, know the system, logging, obfuscate  
+> Artifacts  
+> system usage, processor, graphics cards  
+> unset HISTFILE  
+> /var/log  
+> rsyslog, syslog  
+> auth.log, btmp, utmp, wtmp  
+> cat log | egrep -v IP > newlog  
+> strings, head, tail, less  
+> inodes, should keep them the same  
+> cat log | egrep -v IP > newlog  
+> touch -l  
+> touch -r  
+> check the remote logging config  
+> /etc/rsyslog.conf vs /etc/rsyslog.d/*  
+> grep "IncludeConfig" /etc/rsyslog.conf  
+> <facility>.<pririty>, where it is saved at  
+> @@ or @, port 514 indicates the remote logging  
+```
+ Numerical             Facility
+             Code
+
+              0             kernel messages
+              1             user-level messages
+              2             mail system
+              3             system daemons
+              4             security/authorization messages
+              5             messages generated internally by syslogd
+              6             line printer subsystem
+              7             network news subsystem
+              8             UUCP subsystem
+              9             clock daemon
+             10             security/authorization messages
+             11             FTP daemon
+             12             NTP subsystem
+             13             log audit
+             14             log alert
+             15             clock daemon (note 2)
+             16             local use 0  (local0)
+             17             local use 1  (local1)
+             18             local use 2  (local2)
+             19             local use 3  (local3)
+             20             local use 4  (local4)
+             21             local use 5  (local5)
+             22             local use 6  (local6)
+             23             local use 7  (local7)
+
+```
 ## afternoon  
