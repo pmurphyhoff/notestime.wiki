@@ -224,3 +224,13 @@ PATH=.:$PATH
 create a script that does something
 ```
 ## afternoon  
+# Day 6  
+## morning  
+### SQL Injection  
+> first you need to discover the fields, find normal usage, input/output  
+> second you should test for a vulnerability using ' or 1='1  
+> third you find the columns UNION SELECT 1,2,3  
+> fourth is the golden rule, UNION SELECT 1,2,3 FROM information_schema.tables/columns  
+> fifth, find custom databases  
+> sixth UNION SELECT table_schema, table_name, column_name FROM information_schema.columns; #  
+> the three selected are the column_name, information is the schema, columns is the table_name  
