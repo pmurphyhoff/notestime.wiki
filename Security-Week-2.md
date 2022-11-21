@@ -228,6 +228,7 @@ create a script that does something
 ## morning  
 ### SQL Injection  
 > make sure to read any html available  
+> single quote will return extra info in fields  
 > first you need to discover the fields, find normal usage, input/output  
 > second you should test for a vulnerability using ' or 1='1  
 > third you find the columns UNION SELECT 1,2,3  
