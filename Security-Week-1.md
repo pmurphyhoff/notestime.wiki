@@ -64,6 +64,7 @@ nmap -Pn IP--script SCRIPTNAME.nse -p PORT #scripts in /usr/share/nmap/scripts
 > JavaScript, allows webpage to be changed, allows interaction with client, runs clientside, .JS  
 > CSS makes everything look nice  
 > Robots.txt, instructions for web page, tells crawlers and bots what to do  
+> nikto v -h <IP>
 ### XSS  
 > XSS = insertion of code into a webpage, executes in the victims browser  
 > Misconfigured websites along with unsanitized Get, Post and Put methods allow this  
