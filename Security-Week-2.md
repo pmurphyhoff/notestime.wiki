@@ -227,6 +227,7 @@ create a script that does something
 # Day 6  
 ## morning  
 ### SQL Injection  
+> make sure to read any html available  
 > first you need to discover the fields, find normal usage, input/output  
 > second you should test for a vulnerability using ' or 1='1  
 > third you find the columns UNION SELECT 1,2,3  
