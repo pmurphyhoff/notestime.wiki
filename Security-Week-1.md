@@ -135,7 +135,7 @@ DROP INDEX | Deletes an index
 > semi-colon (;) to stack statements  
 > You can place the truth statements within the url  
 > UNION SELECT ...,... FROM ... WHERE... to nest statements  
-> # or -- tells Database to ignore everything after  
+> \# or -- tells Database to ignore everything after  
 > load_file("/etc/passwd") #  
 > write_file("")  
 > table_schema, table_name, from information_schema.tables  
