@@ -40,8 +40,33 @@
 > SECDEF assigns, allocates, or apportions forces to the Combatant Commanders  
 > Functional Combatant Commands vs Geographic Combatant Commands  
 > GCCs = CENTCOM, EUCOM, INDOPACOM, SOUTHCOM, NORTHCOM, NORAD, AFRICOM, SPACECOM  
-> FCCs = 
+> FCCs = TRANSCOM, STRATCOM, SOCOM  
 ## afternoon  
+> he has the wock  
+### Strategic vs Operational Command  
+> Strategic comes from POTUS and SECDEF  
+> Guidance comes from the President or SECDEF, and the combatant commands look at it, to act on it  
+> Operational Command falls to the combatant commands  
+> Individual services are in charge of creating a ready standing force for the CCs  
+> Joint Force Commanders fall under the Combatant Commanders  
+> JIAC, Joint Inter-Agency Coordination, act as liaison between agencies and CCs  
+### Inter-agency  
+> 432 agencies  
+> US Titles, Title 10 Armed Forces vs Title 50 Foreign Intel  
+> Title 22, Foreign Relations  
+> CIA is in charge of covert actions and foreign intelligence  
+### Principles of Joint Operations  
+> Objective, Offensive, Mass, Maneuver, Economy of Force, Unity of Command, Security, Surprise, Simplicity  
+### 6 Phases of Operation  
+> Shape, Deter, Seize Initiative, Dominate, Stabilize, Enable Civil Authorities  
+> Activities and Actions fall under one phase or another  
+### 3 Levels of Warfare  
+> Strategic  
+> Operational  
+> Tactical  
+> Unified Action = approach that focuses on coordination and cooperation toward common objectives  
+> Strategy = National to the Theater/Functional
+> Operational Art = Functional to the Tactical  
 # Day 2  
 ## morning  
 ## afternoon  
