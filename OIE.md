@@ -40,7 +40,7 @@
 > SECDEF assigns, allocates, or apportions forces to the Combatant Commanders  
 > Functional Combatant Commands vs Geographic Combatant Commands  
 > GCCs = CENTCOM, EUCOM, INDOPACOM, SOUTHCOM, NORTHCOM, NORAD, AFRICOM, SPACECOM  
-> FCCs = TRANSCOM, STRATCOM, SOCOM  
+> FCCs = TRANSCOM, STRATCOM, SOCOM, CYBERCOM  
 ## afternoon  
 > he has the wock  
 ### Strategic vs Operational Command  
@@ -65,8 +65,46 @@
 > Operational  
 > Tactical  
 > Unified Action = approach that focuses on coordination and cooperation toward common objectives  
-> Strategy = National to the Theater/Functional
+> Strategy = National to the Theater/Functional  
 > Operational Art = Functional to the Tactical  
+### Information Warfare, Operations, Environment, and Assurance  
+### Information Environment  
+> Information-Related Capabilities  
+> Physical Dimension, Informational Dimension, Cognitive Dimension  
+> Physical = diffused network connected across national, economic and geographical boundaries  
+> Informational = actions effect the content and flow of info
+> Cognitive = most important component  
+> Info Environment = humans and systems observe, orient, decide and act upon info  
+> OODA LOOP  
+> Physical = systems, decision makers, and supporting infrastructure to create effects, houses the physical systems and networks  
+> Informational = where and how info is collected, processed, stored, disseminated, and protected, command and control is exercised, commanders intent  
+> Cognitive = minds of those who transmit, submit, receive, respond, or act on the info, individual's/group's processing, perception, judgement and decision-making  
+### Information Operations  
+> application, integration, and synchronization of IRCs to influence, disrupt, corrupt, usurp the decision-making of the Target Audience to a desired effect  
+> Joint Force Commanders establish an IO staff to provide oversight and collaboration  
+> Information Function = management and application of information and its integration to change or maintain perceptions, attitudes to drive desired behaviors  
+> Assessment = iterative, continuously repeating rounds of analysis, measure progress of capabilities  
+> make sure everything is working towards the commander's intent and mission, find any shortcomings or unintended effects  
+### IRCs  
+> "Everyone at the table"  
+> ![download](https://user-images.githubusercontent.com/112363169/204363342-cdcb636a-73da-45c0-9f64-28d2bda48c70.jpg)  
+> Tools, techniques, activities using data, info, or knowledge to create effects and desirable conditions  
+> joint forces employs the IRCs to affect the info taken or given to the target audience  
+> Electronic Warfare, Cyber, Military Info Support Ops, Military Deception, Intelligence Surveillance and Recon, Public Affairs, Civil Military Operations, Operational Security, Counter Intelligence  
+> JIACG = interagency coordination occurs between DoD and USG  
+> Public Affairs = COMCAM, public info, command info, public engagement  
+> CMO = relations between militaries, governments, nongovernmental entities  
+> Cyber = OCO/DCO  
+> ![download](https://user-images.githubusercontent.com/112363169/204364670-959ef362-68aa-4f07-890c-15af37a7d817.png)  
+> Information Assurance = CIA Triad  
+> Space = connected thru everything  
+> MISO SOUP = planned operations to convey certain information and indicators to foreign audiences, tries to influence foreign powers' attitudes  
+> Intelligence = IC  
+> Deception = get fucked nerd  
+> OPSEC = important  
+> STO = special technical operations  
+> JEMSO = electromagnetic  
+> Key Leader Engagement = planned engagements between leaders to shape and influence them  
 # Day 2  
 ## morning  
 ## afternoon  
