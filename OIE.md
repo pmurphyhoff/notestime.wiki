@@ -105,6 +105,39 @@
 > STO = special technical operations  
 > JEMSO = electromagnetic  
 > Key Leader Engagement = planned engagements between leaders to shape and influence them  
+### Quiz  
+```
+Quiz 1
+•What act established the Joint Chiefs of Staff? (D2, S9)
+-National Security Act of 1946
+
+•What are the five (5) domains that fall under Multi-Domain Operations? (D1, S8)
+-Air, Land, Maritime, Space, and Cyberspace
+
+•What was the name of the act that established the current Joint Chiefs of Staff structure? (D2, S12)
+-The Goldwater-Nichols Act of 1986
+
+•What 3 dimensions interact with individuals, organizations, and systems, make up the information environment? (D1, S12)
+-Physical, Informational, Cognitive
+
+•The information environment is the aggregate of? (D3, S8)
+-All
+
+•The Chairman of the Joint Chiefs of Staff (CJCS) is the military advisor to the President. (D2, S12)
+-True
+
+•The EMS is the range of all types of electromagnetic radiation.  Which of the following make up the EMS? (D4, S12)
+-All
+
+•What operation is considered a "Successful Failure"? (D2, S11)
+-Operation Eagle Claw
+
+•Which joint function delivers kinetic and non-kinetic effects? (D2, S37)
+-Fires
+
+•Compete, Penetrate, Dis-integrate, Exploit, and Re-compete are all lines of effort under Multi-Domain Operations.
+-True
+```  
 # Day 2  
 ## morning  
 ## afternoon  
