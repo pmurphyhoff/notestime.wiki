@@ -228,5 +228,6 @@ Quiz 1
 > CPTs = National, DoDIN, CCMD, Services  
 > Solo, Formation and Combined Missions  
 > 4 phases  
-> 
 ## afternoon  
+### DoDIN  
+> ![download](https://user-images.githubusercontent.com/112363169/204874959-64dc34f3-93f4-46f1-9dfc-876a78bad395.jpg)  
