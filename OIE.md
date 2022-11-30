@@ -140,13 +140,80 @@ Quiz 1
 ```  
 # Day 2  
 ## morning  
+### EMS  
+> maneuver space essential for facilitating control within the operational environment  
+> National Defense Strategy's approach = lethality, partnering, reform, and expanding  
+> EMS Management and EW combines to EMSO  
+> Electromagnetic Battle Space  
+> Joint Electromagnetic Spectrum Operations = exploit, attack, protect, and manage  
+> Electromagnetic Operational Environment (EMOE) = contested, congested, and constrained  
+### Electric Warfare  
+> Attack, Protect, Support  
+> Attack = energy, directed energy, or anti-radiation  
+> Protection = actions to protect from any effects  
+> Support = actions tasked by, under direct control of a commander to search for, intercept, identify, and locate  
+> Electromagnetic Interference  
+> i should be in Arizona right now  
+> cant wait to live off the grid in the middle of the Mojave  
+> "America is a nation that can be defined in a single word: Asufutimaehaehfutbw"  
+> SSgt Danforth talked about the LAV air conditioner  
+### Space  
+> operations impacting or utilizing space and ground-based capabilities  
+> Space Situational Awareness  
+> Space Control = Offensive, Defensive and NAVWAR  
+> Positioning, Navigation, Timing  
+> Intel, Surveillance, Recon  
+> Sat Coms  
+> Space, Link, Ground and User segments  
+> Physical, Network and Cognitive Dimensions  
+> Threats = Nation State, Non-Nation State, Man-Made and Natural, Individual/Small Group  
+> Mission Assurance = Operations, Reconstitution, Resilience, Deterrence  
+> "How did i get out of Iraq? Iran"  
+> HOLY FUCK ITS CYBER  
+### Cyberspace  
+> KILL ME NOW  
+> ![download](https://user-images.githubusercontent.com/112363169/204823569-506cd7c1-84b3-4fad-a37d-c8bfac3d5283.jpg)  
+> Mod 1 moment  
+> step 1: buy Taiwan, step 2: profit  
+> George W.W.W.W.W.W.W.W.W.W.W.W.W. Bush the 13th  
 ## afternoon  
+### Laws and Authorities  
+> "To fuck around is human...to find out is divine"  
+> Geneva Suggestion  
+> Law of Armed Conflict = International and Treaty Law  
+> Geneva, Hague, Chemical Weapons Conventions  
+> remain humane  
+> DoD Law of War = law of war applicable to US  
+> Justification and Control  
+> Military Necessity = prohibits attacking noncombatants, cannot justify non-necessary actions  
+> Proportionality = reduce unnecessary harm  
+> Unnecessary Suffering = limitation, controls lethality  
+> WHO CARES  
+> Distinction = separates armed forces/civilians, unprotected/protected  
+> Rules of Engagement  
+> Titles 10, 50, 32  
+> Deconfliction = operational and tactical  
+### Cyber Mission Force  
+> Cyber National Mission Force, Joint Force Headquarters (Cyber or DoDIN)  
+> CPT, CMT, NMT, CST  
+> 133 teams  
+> Cyber Protection Force, Cyber Combat Mission Force  
+### Infrastructure, Access and Capabilities  
+> Platform, Access, Capabilities  
+> Weapon System, Avenue of Approach, Development  
+> Requirements for OCO = Authority, Access, Capability, Intelligence, Time  
+> Physical Access, Logical Access, Initial Access  
+> D4M, disrupt = time, destroy = amount  
+```
+
+```
 # Day 3  
 ## morning  
-## afternoon  
-# Day 4  
-## morning  
-## afternoon  
-# Day 5  
-## morning  
+### Task Force 141  
+> ![download](https://user-images.githubusercontent.com/112363169/204819760-222658fa-e544-452b-857e-3f2b4531c8ec.jpg)  
+### OCO  
+> project power  
+> OPLAN  
+> Key Terrain = position of advantage, obstacles, avenues of approach, cover and concealment, fields of fire  
+> 
 ## afternoon  
