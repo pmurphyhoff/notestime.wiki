@@ -215,8 +215,18 @@ Quiz 1
 > project power  
 > OPLAN  
 > Key Terrain = position of advantage, obstacles, avenues of approach, cover and concealment, fields of fire  
-> WHAT THE FUCK 
+> WHAT THE FUCK  
 > ![download](https://user-images.githubusercontent.com/112363169/204824788-859d5373-8898-4e25-9f35-f0d1bd75aa10.jpg)  
 ### Fucking hate the french  
 > ![download](https://user-images.githubusercontent.com/112363169/204835422-f7114029-7599-43cc-b469-2a04edb65b7b.jpg)  
+### DCO  
+> defend the DoDIN, or other networks  
+> Deter, Deny, Defeat  
+> respond to active threats  
+> IDM, RA, non DoD  
+> DoDIN = network, DCO = threat specific  
+> CPTs = National, DoDIN, CCMD, Services  
+> Solo, Formation and Combined Missions  
+> 4 phases  
+> 
 ## afternoon  
