@@ -9,7 +9,7 @@
 ![IPv6_Header](https://user-images.githubusercontent.com/112363169/195675442-80c08fb3-c3fd-4c9a-be47-98197e89d66a.png)
 # ICMP  
 ![ICMPHeader](https://user-images.githubusercontent.com/112363169/195675479-3017551a-17b0-401a-bcf7-9f4b92215bac.png)
-## TCP  
+# TCP  
 ![TCPHeader](https://user-images.githubusercontent.com/112363169/195675510-f703f9e9-59d0-4bf5-8a3f-30da5c2d1b80.png)
 # UDP  
 ![UDPHeader](https://user-images.githubusercontent.com/112363169/195675566-48ba8f89-f296-486e-a508-eaf7bbfac4cd.png)
